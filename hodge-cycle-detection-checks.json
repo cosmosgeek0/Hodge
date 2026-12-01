@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "arithmetic": "Python standard library; exact integers and fractions",
+  "assertion_groups": 36,
+  "checks": [
+    "Gram tensor identity",
+    "E idempotent",
+    "E rank eight",
+    "M rank nine",
+    "EME equals 9E",
+    "Chow coefficient idempotence BMB=B",
+    "M row sums",
+    "P,Q actual Gram degrees",
+    "primitive pencil norm",
+    "alpha primitive and missed",
+    "alpha norm and recovered pairing",
+    "marginal relation rank is 18",
+    "marginal relations lie in Gram kernel",
+    "alpha Chow recovery modulo geometric relations",
+    "R incidence counts",
+    "R incidence first and second moments",
+    "R vector E identity",
+    "R vector M identity",
+    "beta orthogonal to all 27 planes",
+    "beta primitive",
+    "beta square twelve",
+    "beta meets R in four",
+    "beta killed by Chow action",
+    "pencil cubic discriminant",
+    "D has distinct roots",
+    "exceptional parameter separation",
+    "fibres t=1 and t=2 avoid singular parameters",
+    "general excess and tensor formula for d=3..9,r=2..7,all agreement counts",
+    "spectral complementary idempotents at rational tau=1",
+    "spectral complementary idempotents at rational tau=2",
+    "spectral complementary idempotents at rational tau=3/2",
+    "spectral complementary idempotents at rational tau=7/5",
+    "universal spectral idempotence numerator",
+    "spectral discriminant fibre at epsilon=1/10",
+    "spectral discriminant fibre at epsilon=1/3",
+    "spectral discriminant fibre at epsilon=1/4"
+  ],
+  "results": {
+    "pencil_component_Gram": [
+      [
+        3,
+        -2
+      ],
+      [
+        -2,
+        4
+      ]
+    ],
+    "pencil_primitive_rank": 1,
+    "alpha_square": 8,
+    "root_plane_Gram_rank": 9,
+    "root_plane_primitive_projector_rank": 8,
+    "marginal_relation_rank": 18,
+    "beta_square": 12,
+    "beta_pairing_with_R": 4,
+    "beta_all_27_plane_pairings": 0,
+    "pencil_discriminant_coefficients_ascending_t": [
+      -12,
+      0,
+      -99,
+      0,
+      -108,
+      0,
+      -108
+    ],
+    "D_discriminant": -1990656
+  },
+  "scope": "Checks exact identities, not flatness, irreducibility, Chow geometry, general HC, or novelty. Those proofs are in the manuscript."
+}

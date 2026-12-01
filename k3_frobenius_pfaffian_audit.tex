@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdftitle={A Frobenius--Pfaffian orientation cycle for finite-field K3 powers: proof and lifting audit}}
+\pagestyle{plain}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Open problem}
+\newcommand{\Ql}{\mathbf Q_\ell}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Ch}{\mathrm{CH}}
+\newcommand{\NS}{\mathrm{NS}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\W}{W}
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\renewcommand{\ttdefault}{\rmdefault}
+\begin{document}
+\begin{center}
+{\Large\bfseries An explicit Frobenius--Pfaffian orientation cycle\\[2pt] on powers of a finite-field K3 surface}\\[7pt]
+{\large Proof audit, characteristic-zero nonlifting, and literature comparison}\\[9pt]
+{\small Specialist research note --- 2 December 2026}\\[4pt]
+{\small AI-assisted draft (GPT-6, OpenAI); correspondence:}\\[-1pt]
+{\small\href{mailto:admin@cosmosgeek.org}{admin@cosmosgeek.org}; \href{mailto:b321014@iiit-bh.ac.in}{b321014@iiit-bh.ac.in}}
+\end{center}
+\begin{abstract}
+For a polarized K3 surface over a finite field of odd characteristic, we give an explicit rational Chow cycle on its twenty-first power whose \(\ell\)-adic realization is nonzero in the one-dimensional exterior determinant of primitive second cohomology. The construction combines primitive N\'eron--Severi divisors with the skew part of a normalized Frobenius graph and uses only the known divisor Tate theorem and linear algebra; no regularity or semisimplicity hypothesis on the transcendental Frobenius is needed for the argument. We then prove that, on a characteristic-zero K3 surface of Picard rank one and rational transcendental Hodge endomorphism field, the individual skew correspondence cannot be the specialization of a relative algebraic correspondence. A bounded-degree criterion describes exactly what would transfer the \emph{entire projected determinant} back to characteristic zero, but the explicit Frobenius supports do not meet it. Under unramified good-reduction hypotheses and \(p>48\), Bloch--Esnault--Kerz gives a compatible rational \emph{pro-}\(K_0\) lift, not an algebraic cycle on the characteristic-zero fibre. We locate these assertions alongside results of Madapusi Pera, Ito--Ito--Koshikawa, Milne, Ram\'on-Mar\'i, and Varesco. No Hodge-conjecture case over a very general complex K3 is established.
+\end{abstract}
+\noindent\textbf{Status.} This is an internally checked mathematical note, \emph{not} a novelty-certified or submission-ready proof of the rational Hodge conjecture. The verification includes the primary paper statements specified in \S\ref{sec:lit}, the corrected project sections \S3AD and \S3AE, and the independent computation in Appendix~\ref{app:fermat}. No material has been publicly submitted.
+
+\section{Precise setting and statement}\label{sec:main}
+Let \(k=\mathbf F_q\) be a finite field of \emph{odd} characteristic \(p\), let \(S/k\) be a smooth projective geometrically connected K3 surface, and let \(h\in\NS(S)\) be a polarization, of self-intersection \(s=h^2>0\). No prime-to-\(p\) condition on \(s\) is imposed. Let \(\ell\ne p\), put
+\[
+ H_\ell=H^2_{\et}(S_{\bar k},\Ql(1)),\quad
+ N_\ell=\NS(S_{\bar k})\otimes\Ql,\quad
+ T_\ell=N_\ell^\perp,
+ \quad V_\ell=h^\perp\subset H_\ell.
+\]
+All pairings below are cup-product pairings, including the Tate twist. Write \(\rho=\mathrm{rank}\,\NS(S_{\bar k})\), \(d=\rho-1\), and \(t=22-\rho\).
+
+\begin{theorem}[Explicit finite-field orientation cycle]\label{thm:cycle}
+For every such \((S,h)\), there is a finite extension \(k'/k\) and a rational algebraic cycle
+\[
+  Z_{S,h}\in\Ch^{21}((S_{k'})^{21})_\Q
+\]
+whose cycle class has nonzero image under the \(\ell\)-adic primitive alternating projector
+\[
+ e_{\det}=\Alt_{21}\circ \pi_V^{\boxtimes21},
+ \qquad
+ \pi_V=\Delta_S-o\times S-S\times o-\frac{h\times h}{s}
+ \in\Ch^2(S\times S)_\Q,
+\]
+where \(o\) is any degree-one rational zero-cycle. This image spans the one-dimensional line
+\[
+ \bigwedge\nolimits^{21}V_\ell
+ \subset H^{42}_{\et}(S_{\bar k}^{21},\Ql(21)).
+\]
+The same construction, interpreted through crystalline cohomology, has nonzero crystalline class. The statement applies to supersingular as well as finite-height K3 surfaces. It does not assert the full Tate conjecture for all powers.
+\end{theorem}
+
+Here \(\Alt_{21}=(21!)^{-1}\sum_{\sigma\in\mathfrak S_{21}}\mathrm{sgn}(\sigma)\,\Gamma_\sigma\). The exterior tensor is embedded by alternating the \(21\) ordered K\"unneth factors. We use rational Chow coefficients and, if necessary, enlarge \(k\) so the chosen geometric divisors have models.
+
+\section{The finite-field calculation}\label{sec:proof}
+\subsection{The precise input from the Tate theorem}
+Madapusi Pera's theorem says that for a K3 surface over a finitely generated field of characteristic different from two, invariant \(H^2_{\et}(1)\)-classes are divisor classes; this is Theorem~1 of \cite{MP}, page~1. Apply it over \emph{every finite extension} of \(k\). The N\'eron--Severi group is finitely generated, and its continuous Galois action has finite image, so we can replace \(k\) by \(k'=\mathbf F_Q\) such that every class in \(\NS(S_{\bar k})\) is defined over \(k'\). In this paragraph, \(F\) denotes the relative \(Q\)-power Frobenius morphism of \(S_{k'}\).
+
+On \(H_\ell\), let
+\[
+ A=Q^{-1}F^*.
+\]
+Since \(F^*(h)=Qh\) and \(\deg(F)=Q^2\), the projection formula gives \(\langle Ax,Ay\rangle=\langle x,y\rangle\), so \(A^\dagger=A^{-1}\); it acts as the identity on \(N_\ell\). Furthermore, \emph{no} \(A^n|_{T_\ell}\) has a nonzero fixed vector for any \(n\ge1\). Indeed, a fixed vector is a Tate class over \(\mathbf F_{Q^n}\), hence lies in \(N_\ell\) by the divisor Tate theorem, while \(N_\ell\cap T_\ell=0\) by the Hodge index theorem. This proves the following stronger-than-needed statement.
+
+\begin{lemma}\label{lem:skew}
+The operator \(B=A-A^{-1}\) restricts to an invertible skew-adjoint operator on \(T_\ell\) and vanishes on \(N_\ell\). In particular \(t=\dim T_\ell\) is even.
+\end{lemma}
+\begin{proof}
+If \(Bv=0\), then \(A^2v=v\), which is impossible for \(v\in T_\ell\setminus0\) by the preceding argument. Also \(B^\dagger=A^{-1}-A=-B\). Thus \(\Omega(x,y)=\langle Bx,y\rangle\) is alternating and nondegenerate on \(T_\ell\); a nondegenerate alternating form has even dimension.
+\end{proof}
+\begin{remark}
+No transcendental-Frobenius semisimplicity is used above. Semisimplicity is in fact available for K3 cohomology (see Milne \cite[\S5]{Milne}), but it is not a hidden hypothesis of this proof. Likewise the parity \(\rho\equiv0\pmod2\) is a \emph{consequence} here, not a premise. The argument uses \(\ell\ne p\); it does not invoke a positive-characteristic Lefschetz standard conjecture.
+\end{remark}
+
+\subsection{Exact graph normalization and Chow expression}
+Use the convention that \(\Gamma_F\subset S\times S\) acts on cohomology by \(F_*\), while its transpose acts by \(F^*\). The equality \(F_*F^*=Q^2\,\mathrm{id}\) on \(H^2\) implies
+\[
+ F^*=QA,\quad F_*=Q A^{-1},\qquad
+ \boxed{\ \mathcal B_Q=\frac{{}^t\Gamma_F-\Gamma_F}{Q}\quad\leadsto\quad A-A^{-1}.\ }
+\]
+Here \(\mathcal B_Q\in\Ch^2(S\times S)_\Q\); it is a rational signed algebraic correspondence. The inverse graph is \emph{not} treated as a morphism of varieties: \(A^{-1}\) arises from the transpose and the known degree. On \(N_\ell\), \(\mathcal B_Q\) is zero; on \(T_\ell\), it induces \(B\).
+
+Take divisor classes \(D_1,\ldots,D_d\in\NS(S_{k'})_\Q\) spanning \(N_\ell\cap h^\perp\) after scalar extension. The existence of a \(\Q\)-basis follows from the nondegenerate geometric N\'eron--Severi intersection form, not from selecting eigenvectors over \(\Ql\). Write \(t=2r\), so \(d+2r=21\). Form
+\[
+ Z_Q^0=D_1\boxtimes\cdots\boxtimes D_d\boxtimes
+ \underbrace{\mathcal B_Q\boxtimes\cdots\boxtimes\mathcal B_Q}_{r\text{ copies}}
+ \in\Ch^{21}(S^{21})_\Q,
+\qquad
+ Z_Q=(e_{\det})_*Z_Q^0.
+\]
+For \(r=0\) the block of paired correspondences is empty. For the typical rank-two reduction \(\rho=2\), the construction consists of one primitive divisor and ten copies of the skew Frobenius correspondence.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycle}]
+By the Hodge index theorem, \(N_\ell=\Ql h\oplus (N_\ell\cap h^\perp)\) orthogonally and nondegenerately. Also \(V_\ell=(N_\ell\cap h^\perp)\oplus T_\ell\). The K\"unneth tensor defined by \(\mathcal B_Q\) is, under the pairing identifying \(T_\ell^*\) with \(T_\ell\), the alternating bivector associated to \(\Omega\). As \(\Omega\) is nondegenerate, its top exterior power \(\Omega^{\wedge r}\) is nonzero. Thus
+\[
+  \cl(Z_Q)=c_{d,r}\,(D_1\wedge\cdots\wedge D_d)
+        \wedge\Omega^{\wedge r}\ne0
+ \qquad\text{in }\bigwedge^{21}V_\ell,
+\]
+for a nonzero rational combinatorial factor \(c_{d,r}\) determined by the convention for antisymmetrization. In a Darboux basis the coefficient is a nonzero multiple of \(\det(D_i\cdot D_j)\) and \(\operatorname{Pf}(\Omega)\); neither factor vanishes. The cycle has rational Chow coefficients because \(D_i\), \(\mathcal B_Q\), \(\pi_V\), and permutation graphs do. This proves the assertion for every \(\ell\ne p\).
+
+The cycle has nonzero self-intersection: its class spans a nondegenerate one-dimensional exterior-power pairing, so \(\int_{S^{21}}Z_Q^2\ne0\) after the Tate normalization. That self-intersection is an intersection number in \(\Q\), independent of the Weil cohomology theory. Consequently its crystalline cycle class is also nonzero. This avoids assuming a separate crystalline version of the divisor Tate theorem.
+\end{proof}
+
+\begin{remark}[Algebraicity versus arbitrary Tate classes]
+The proof constructs one explicit \(\ell\)-adic determinant class and is uniform across odd characteristics and all height types. It does \emph{not} prove that \emph{every} Tate class on \(S^n\) is algebraic. For ordinary K3 powers, the Tate conjecture was already known by Zarhin; Milne \cite[Theorem 5.4(a)]{Milne} establishes all powers when normalized Frobenius is regular, using a stronger hypothesis. Ito--Ito--Koshikawa and Yang establish the square case; their results are neither replaced nor extended to arbitrary higher Tate tensors by Theorem~\ref{thm:cycle}.
+\end{remark}
+
+\section{The original characteristic-zero fibre}\label{sec:lift}
+Let \((S_K,h)\) be a K3 over a number field \(K\), with \(\NS(S_{\mathbf C})_\Q=\Q h\) and \(\End_{\Hdg}(T(S_{\mathbf C}))=\Q\). Let \(\mathcal S\to\operatorname{Spec}R\) be a smooth projective model over a localization of the ring of integers of \(K\). These restrictions are crucial. In particular a \emph{very general} complex K3 need not have any number-field model, so this section does not immediately cover that generic moduli point.
+
+\begin{proposition}[No relative skew-graph lift]\label{prop:no-graph}
+At any good closed fibre with nonzero transcendental complement, \(\mathcal B_Q\) cannot be the special cohomological action of a relative algebraic codimension-two correspondence on \(\mathcal S\times_R\mathcal S\), even after passing to a connected finite base change preserving the original complex generic fibre.
+\end{proposition}
+\begin{proof}
+An algebraic relative correspondence defines a flat \(\ell\)-adic cohomological operator through smooth proper base change. Its generic action on \(h^\perp=T(S_{\mathbf C})_\Q\) is a rational Hodge endomorphism and hence equals a scalar \(a\in\Q\). Such an operator is self-adjoint. The algebraic polarization projector is relative, so the skew-adjoint part stays zero after specialization. This contradicts the nonzero skew action of \(\mathcal B_Q\) on the reduction's nonzero transcendental subspace (Lemma~\ref{lem:skew}).
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:no-graph} excludes lifting the \emph{pairwise graph factor}, not lifting the full \(21\)-factor orientation cycle. Quasi-canonical CM lifts of finite-field K3 surfaces (Nygaard--Ogus, Ito--Ito--Koshikawa) change the Hodge period and need not be the original \(S_K\). The project record's earlier argument was corrected to retain this distinction.
+\end{remark}
+
+\subsection{A sharp primitive-projection falsification}
+On a rank-one complex K3 the algebraic projector \(\pi_V\) annihilates every divisor class, since all such classes lie in \(\Q h\). Thus any algebraic cycle obtained from exterior products of ten two-factor correspondences and one one-factor divisor, followed by permutations and rational linear combinations, satisfies
+\[
+  (\pi_V^{\boxtimes21})_*\cl(Z)=0.
+\]
+This is an \emph{exact zero}, not a lack of numerical evidence. It invalidates the literal characteristic-zero imitation of \(Z_Q^0\). It is consistent with invariant theory: \(\mathrm{SO}(21)\)-orientation tensors cannot be generated by lower-arity orthogonal contractions (Varesco \cite[Theorem 2.16]{Varesco}).
+
+\section{Bounded-support transfer and degree arithmetic}\label{sec:bound}
+Fix a product polarization \(H=\sum_{i=1}^{21}\pr_i^*h\) on \(\mathcal S^{21}\), and let \(e_{\det}\) denote its relative primitive-alternating projector. An effective cycle \(Z\) is called a \emph{detector} when \((e_{\det})_*\cl(Z)\ne0\). This does not require \([Z]\) itself to be primitive or effective after projection.
+
+\begin{proposition}[One bounded effective detector suffices]\label{prop:bound}
+For a rank-one K3 over a number field as in \S\ref{sec:lift}, the following are equivalent:
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item the orientation line \(\bigwedge^{21}T(S_{\mathbf C})\) is generated by a rational algebraic cycle on \(S_{\mathbf C}^{21}\);
+\item after some finite extension of the number field, there is an integer \(D\) and a detector of degree \(\le D\) on the geometric special fibre at infinitely many distinct good prime ideals.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+If (i) holds, express one rational algebraic representative as a signed rational combination of effective irreducible components. At least one has nonzero projected class. After finite extension and spreading out, it remains an effective detector of bounded degree outside finitely many primes.
+
+Conversely, the relative Chow scheme of effective codimension-21 cycles of degree at most \(D\) is projective and of finite type over a localization of the integer ring. Only finitely many irreducible components are vertical; a component containing detectors above infinitely many distinct closed primes must dominate the generic point. Cycle classes in a proper flat family of cycles are locally constant in the smooth-proper cohomology local system. On a connected component of the Chow space the condition that the projected class is nonzero is therefore locally constant; at least one generic horizontal component has nonzero projected class. Choose a geometric generic point of that component and compare its nonzero \(\ell\)-adic class with Betti cohomology. This produces (i).
+\end{proof}
+
+\begin{remark}[Correct limitation]
+This is a finite-type \emph{equivalence}, not an existence theorem or a priori bound. No fixed \(D\) is supplied by the Frobenius construction. The support-degree condition is on \emph{one effective component}; there is no denominator bound on a full signed rational representation. Replacing the proof by ``infinitely many reductions have cycles'' without a uniform support bound is invalid.
+\end{remark}
+
+\subsection{A quantified obstacle for the literal graph presentation}
+For \(F=\Frob_Q\) on a polarized K3, \(F^*h=Qh\), hence
+\[
+ \deg_{\pr_1^*h+\pr_2^*h}\Gamma_F
+ =\int_{S}(h+F^*h)^2=s(1+Q)^2.
+\]
+At a Picard-rank-two reduction the formula for \(Z_Q^0\) uses ten skew graph factors. Each irreducible support term containing their graphs has a product degree of order \(Q^{20}\); the overall coefficient \(Q^{-10}\) does not reduce that geometric support degree. A chosen signed decomposition of the projected tensor may have rational coefficient-weighted mass of order \(Q^{10}\). \emph{Neither figure is a lower bound for every possible determinant detector.}
+
+\begin{lemma}[Rank-two reduction discriminant bound]\label{lem:disc}
+If \(\rho(S_{\bar k})=2\), \(\Delta=|\operatorname{disc}\NS(S_{\bar k})|\), and \(C\subset S_{\bar k}\) is an irreducible curve not numerically proportional to \(h\), with \(t=h\cdot C\), then
+\[
+   \Delta\le t^2+2s.
+\]
+\end{lemma}
+\begin{proof}
+The lattice generated by \(h,C\) has discriminant \(t^2-sC^2\), which is a positive integer square times \(\Delta\). Adjunction on a smooth K3 gives \(C^2\ge-2\), and the inequality follows.
+\end{proof}
+
+A stronger result recorded in \S3AD is that for a fixed characteristic-zero rank-one K3, the discriminants of its geometric rank-two reductions tend to infinity through distinct good primes. Its proof uses \S\ref{sec:bound}'s finite-type argument for bounded-degree extra curves, rank-two lattice linear algebra, and K3 Riemann--Roch. This is a separate elementary arithmetic lemma; we reproduce the quantitative construction in Appendix~\ref{app:disc}. Its novelty has not been established.
+
+\section{What Bloch--Esnault--Kerz actually transfers}\label{sec:BEK}
+Suppose \(S_K\) has a good \emph{unramified} reduction at a place of residual characteristic \(p>48\), with completed base \(W(k)\). Let \(\mathcal X=\mathcal S_{W(k)}^{21}\), a smooth projective \(W(k)\)-scheme of relative dimension \(42\), and write \(X_n=\mathcal X\times_{W(k)} W(k)/p^n\). Let \(z_1\in\Ch^{21}(X_1)_\Q\) be the projected cycle in Theorem~\ref{thm:cycle}.
+
+By the rational Chern-character isomorphism for a smooth scheme, choose \(\xi_1\in K_0(X_1)_\Q\) with \(\mathrm{ch}_{21}(\xi_1)=z_1\) and all other Chern-character components zero. The image of its crystalline class under the de Rham comparison is in the rank-one exterior determinant of primitive second cohomology. Its Hodge filtration is \(F^{21}\), since the K3 Hodge graded ranks of \(h^\perp\) are \((1,19,1)\), giving the determinant Hodge type \((21,21)\). Nonvanishing of the crystalline class follows from the nonzero rational self-intersection noted above.
+
+Bloch--Esnault--Kerz \cite[Theorem 1.3, printed p.~3]{BEK} therefore yields
+\[
+ \widehat\xi\in\Big(\varprojlim_nK_0(X_n)\Big)\otimes\Q,
+ \qquad \widehat\xi|_{X_1}=\xi_1.
+\]
+Their theorem requires \(p>\dim X_1+6=48\), a smooth projective \emph{unramified} Witt model, and the Hodge filtration condition on the \emph{complete} Chern character. It asserts a pro-\(K_0\) class, not a compatible perfect-complex object, bounded sheaf family, or algebraic cycle on the generic fibre. The original source explicitly separates deformation from algebraization; the latter is not solved by their theorem. An algebraizable compatible perfect complex with the required Chern character would suffice, but none is constructed here.
+
+\begin{remark}[Two field restrictions]
+First, this formal argument does not apply unchanged to a ramified local base or to small residual characteristic. Second, ``very general'' K3 surfaces are usually defined over fields of positive transcendence degree over \(\Q\); the above number-field reduction and infinitesimal lifting do not automatically apply to them. These restrictions prevent an unjustified passage from reductions to the Hodge conjecture on very general complex fibres.
+\end{remark}
+
+\section{Primary literature, exact boundaries, and originality}\label{sec:lit}
+\renewcommand{\arraystretch}{1.15}
+\begin{center}\small
+\begin{tabular}{p{0.21\linewidth}p{0.35\linewidth}p{0.36\linewidth}}
+\hline
+Source and passage & Established statement used & What it \emph{does not} supply \\
+\hline
+Madapusi Pera \cite[Thm.~1, p.~1]{MP} & Divisor Tate conjecture for every K3 over finitely generated fields of \(p\ne2\), all degrees. & Not an all-powers Tate theorem; no complex-family lifting.\\
+Ito--Ito--Koshikawa \cite{IIK}; Yang \cite[Thm.~1.1, p.~1]{Yang} & Tate conjecture for the square of a finite-field K3 (Yang's alternate theorem \(p\ge5\)). & Does not by itself handle arbitrary high-power Tate classes.\\
+Milne \cite[Thm.~5.4(a), printed pp.~15--16]{Milne} & All powers when normalized Frobenius is \emph{regular}; also semisimplicity background. & Not unconditional all-power Tate for arbitrary nonregular Frobenius.\\
+Zarhin; Varesco \cite[Thm.~2.16, pp.~11--12]{Varesco} & In the totally-real K3 Hodge-endomorphism case, quadratic tensors plus exceptional exterior determinants generate Hodge tensors. & Does not algebraize the generic rank-21 determinant.\\
+Ram\'on-Mar\'i; Varesco \cite[Cor.~2.3, printed p.~6]{Varesco} & Hodge conjecture for all self-powers of a projective K3 with \emph{CM endomorphism field}. & Not a very general Picard-one K3, whose field is \(\Q\).\\
+Bloch--Esnault--Kerz \cite[Thm.~1.3, printed p.~3]{BEK} & At \(p>d+6\) over unramified Witt vectors, Hodge Chern character iff rational pro-\(K_0\) lift. & Explicitly not algebraization or a generic-fibre cycle.\\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Novelty assessment.} The finite-field orientation construction is a short explicit \emph{consequence} of the established divisor Tate theorem, self-intersection, and orthogonal invariant theory. The exact graph--Pfaffian formula and its all-odd-characteristic presentation are self-contained; we did not locate this precise formula in the closest primary papers inspected. This is \emph{not evidence of a new general theorem about all K3 powers}, nor is it proof of publication-level novelty. The bounded-Chow and rank-two discriminant statements are elementary deductions from properness and Riemann--Roch and should be independently priority-checked before claimed as new. The characteristic-zero determinant remains unconstructed.
+
+\section{Conclusion and exact open implication}
+The verified statements are: (i) an algebraic cycle with nonzero primitive orientation on each finite-field K3 \(S^{21}\) in odd characteristic; (ii) nonlifting of its individual skew Frobenius factor to a rational-endomorphism rank-one complex K3; (iii) a one-bounded-effective-detector criterion for algebraizing the \emph{whole} orientation; and (iv) a pro-\(K_0\) formal lift in the precise large-prime unramified situation.
+
+The missing step is \emph{not} another Frobenius eigenvalue calculation. It is an actual algebraic cycle on the original characteristic-zero \(S^{21}\) with nonzero primitive alternating projection, or an algebraization theorem providing such a cycle from the formal class or a uniformly bounded effective detector. Neither follows from current primary inputs. Even resolving this K3 problem would not prove the rational Hodge conjecture for all smooth projective complex varieties.
+
+\appendix
+\section{Independently checked Fermat-quartic control}\label{app:fermat}
+On the Fermat quartic \(S_0:\sum x_i^4=0\subset\mathbf P^3\), the standard 48 lines from three pair matchings have intersection pairing \(-2\) on the diagonal, \(1\) when distinct lines meet and \(0\) otherwise. In the original project verifier \texttt{fermat\_orientation\_detector\_verifier.py}, exact incidence is determined for all \(\binom{48}{2}=1128\) pairs over \(\Q(\zeta_8)\), not merely modulo a prime. Twenty selected lines have Gram determinant \(-64\), and nineteen differences from the twentieth have determinant \(-256\). The automorphism \(g:[x_0:x_1:x_2:x_3]\mapsto[ix_0:x_1:x_2:x_3]\) acts as a quarter-turn on the rank-two transcendental lattice with Gram matrix \(\mathrm{diag}(8,8)\); its graph contributes \(-16\) to the antisymmetrized pairing. Therefore the explicit effective cycle built from nineteen very ample curve factors and \(\Gamma_g\) has pairing \((\!-256)(\!-16)=4096\) with the unnormalized primitive orientation class. All arithmetic was independently rerun from the archived code. This is a \emph{special-fibre explicit pairing}, mathematically separate from the finite-field graph theorem, not a new Hodge-conjecture case: the all-powers case follows already from the CM-endomorphism theorem of Ram\'on-Mar\'i and Varesco.
+
+\section{Rank-two Picard-discriminant growth at primes}\label{app:disc}
+Let \((S,h)\) be rank-one over a number field, \(s=h^2\), and suppose a good reduction has \(\rho=2\), discriminant \(\Delta\). Let \(m\mid s\) be the divisibility of \(h\) in \(\NS(S_{\bar k})\), and let \(v\) generate its rank-one orthogonal complement. The lattice-index formula gives
+\[
+    -v^2=\frac{s\Delta}{m^2}\le s\Delta.
+\]
+Choose \(k=\max\{1,\lceil\sqrt{-v^2/s}\rceil\}\), set \(D=kh+v\). Then \(D^2\ge0\) and \(h\cdot D=ks>0\). K3 Riemann--Roch and negativity of \(-D\) against \(h\) imply \(D\) is effective. At least one irreducible component is independent of \(h\), and its degree is at most \(s(1+\sqrt\Delta)\). The lower bound in Lemma~\ref{lem:disc} and relative bounded-Chow properness imply
+\[
+ \sqrt{\max(0,\Delta-2s)}\le d_{\min}\le s(1+\sqrt\Delta),\quad
+ \Delta\longrightarrow\infty
+\]
+along distinct good primes with \(\rho=2\). This assertion is a byproduct, not a new K3 Tate theorem. No effective growth rate in the rational prime is claimed.
+
+\begin{thebibliography}{99}\small
+\bibitem{MP} K. Madapusi Pera, \emph{The Tate conjecture for K3 surfaces in odd characteristic}, Invent. Math. \textbf{201} (2015), 625--668, Theorem 1, printed p.~1. \url{https://arxiv.org/abs/1301.6326}.
+\bibitem{IIK} K. Ito, T. Ito, and T. Koshikawa, \emph{CM liftings of K3 surfaces over finite fields and their applications to the Tate conjecture}, Forum Math. Sigma \textbf{9} (2021); in particular the square Tate theorem. \url{https://arxiv.org/abs/1809.09604}.
+\bibitem{Yang} Z. Yang, \emph{The Tate conjecture for motivic endomorphisms of K3 surfaces over finite fields}, arXiv:2110.01350, Theorem 1.1, printed p.~1 (\(p\ge5\)). \url{https://arxiv.org/abs/2110.01350}.
+\bibitem{Milne} J. S. Milne, \emph{On the Tate and Standard Conjectures over Finite Fields}, version 1.1, July 2019, Theorem 5.4(a), printed pp.~15--16. \url{https://www.jmilne.org/math/articles/TFF.pdf}.
+\bibitem{Zarhin} Yu. G. Zarhin, \emph{Hodge groups of K3 surfaces}, J. Reine Angew. Math. \textbf{341} (1983), 193--220, Hodge-group classification. 
+\bibitem{Varesco} M. Varesco, \emph{The Hodge conjecture for powers of K3 surfaces of Picard number 16}, arXiv:2203.09778v3 (May 2024), Theorem 2.16 (printed pp.~11--12), Corollary 2.3 (printed p.~6), and Proposition 2.22 (printed pp.~14--15). \url{https://arxiv.org/abs/2203.09778}.
+\bibitem{Ramon} J. J. Ram\'on-Mar\'i, \emph{On the Hodge conjecture for products of certain surfaces}, Collect. Math. \textbf{59} (2008), 1--26, Theorem 5.4. \url{https://arxiv.org/abs/math/0505357}.
+\bibitem{BEK} S. Bloch, H. Esnault, and M. Kerz, \emph{\(p\)-adic deformation of algebraic cycle classes}, Invent. Math. \textbf{195} (2014), 673--722, Theorem 1.3, printed p.~3. \url{https://arxiv.org/abs/1203.2776}.
+\bibitem{NO} N. Nygaard and A. Ogus, \emph{Tate's conjecture for K3 surfaces of finite height}, Ann. Math. \textbf{122} (1985), 461--507. \url{https://annals.math.princeton.edu/1985/122-3/p01}.
+\bibitem{Schutt} M. Sch\"utt, T. Shioda, and R. van Luijk, \emph{Lines on Fermat surfaces}, J. Number Theory \textbf{130} (2010), 1939--1963; line intersection background. \url{https://arxiv.org/abs/0812.2378}.
+\end{thebibliography}
+
+\vfill\noindent\rule{\linewidth}{0.4pt}\par\smallskip
+\noindent\small\textbf{AI involvement.} ChatGPT was used for mathematical reconstruction, proof checks and manuscript preparation. The finite calculations and literature comparisons were reviewed within the original research project.
+\end{document}

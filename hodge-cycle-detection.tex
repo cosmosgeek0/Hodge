@@ -1,0 +1,1053 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\usepackage{xcolor}
+
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\headheight}{14pt}
+\pagestyle{plain}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\RR}{\mathbf R}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tate}{\mathbb L}
+\newcommand{\mailto}[1]{\href{mailto:#1}{\texttt{#1}}}
+\hypersetup{pdftitle={Cycle Detection, Monodromy, and a Chow Projector on a Cubic Fourfold},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfsubject={Specialist manuscript; explicit constructions and delimited obstructions}}
+\title{Cycle Detection, Monodromy, and a Chow Projector\\on a Cubic Fourfold}
+\author{\mailto{admin@cosmosgeek.org}\\\mailto{b321014@iiit-bh.ac.in}}
+\date{2 December 2026}
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\renewcommand{\ttdefault}{\rmdefault}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reconstruct two explicit cycle-detection constructions on the smooth cubic
+fourfold $X=\{\sum_{i=0}^2y_i(x_i^2+y_i^2)=0\}$. A flat pencil of linear
+surface sections has exactly one reducible fibre, a plane and its residual
+quadric. We classify all its singular fibres and compute the pushforward from
+the top Chow groups of every fibre. Its primitive image has rank one and
+annihilates an explicit primitive algebraic class of square $8$.
+For the family of sums of three nonsingular binary cubics, we construct a
+relative rational Chow idempotent from the finite cover selecting one root
+in each block. Its image is an Artin motive with a Tate twist and has
+primitive Betti rank eight. Explicit linear-section relations establish its
+action in Chow, including recovery of the first missed class. A second
+explicit primitive algebraic class, of square $12$, is annihilated by this
+larger projector. An independent affine-quadric example shows that an
+arbitrarily small spectral perturbation can preserve a selected analytic
+line while algebraic transfer trivializes the resulting bundle.
+The rank of the root-plane lattice is already covered, more strongly
+integrally, by Degtyarev--Shimada. The plane/quadric geometry and the
+projector and descent mechanisms are standard. These results are presented
+as complete worked constructions and limited obstructions, without a claim
+of established publication novelty or a new case of the Hodge conjecture.
+\end{abstract}
+\tableofcontents
+
+\section{Statements, conventions, and position in the literature}
+\label{sec:intro}
+
+All varieties and fibres are over $\CC$, unless a base scheme is explicitly
+displayed. Chow groups have integral coefficients before a subscript
+$\QQ$ is added. Intersections of two surfaces on a smooth projective
+fourfold mean the \emph{degree} of their Chow product when written as a
+number. Put
+\begin{equation}\label{eq:X}
+ X=\left\{\sum_{i=0}^{2}y_i(x_i^2+y_i^2)=0\right\}\subset\PP^5,
+ \qquad h=c_1(\OO_X(1)),\qquad H=h^2.
+\end{equation}
+The same notation for a cycle and its cohomology class will be used only
+when the group is explicit. For a cubic fourfold, primitive middle
+cohomology is $H^\perp\subset H^4(X,\QQ)$, and
+\begin{equation}\label{eq:primitive}
+ \pr(u)=u-\frac{u\cdot H}{3}H.
+\end{equation}
+This assertion uses the Lefschetz hyperplane theorem: $H^6(X,\QQ)$ is
+one-dimensional, so $u\cdot h=0$ is equivalent to $u\cdot h^2=0$.
+
+For $Z,W\in\CH^2(X)$ we use the correspondence convention
+\begin{equation}\label{eq:corr-action}
+ (Z\times W)_*a=\deg(a\cdot Z)\,W\quad(a\in\CH^2(X)),
+ \qquad
+ (Z\times W)\circ(U\times V)=\deg(V\cdot Z)\,U\times W.
+\end{equation}
+These are Chow identities, by the projection formula on $X^3$. They do
+not identify a degree-zero zero-cycle with zero before pushing the middle
+factor to a point.
+
+\begin{theorem}[The pencil and its complete component image]\label{thm:pencil}
+Let $\calS\subset X\times\PP^1_{[s:t]}$ be defined by
+\[
+ y_0-y_2=0,\qquad s(y_1-y_2)+t x_0=0.
+\]
+It is a projective flat family of cubic surfaces. Its unique reducible
+fibre is $S_0=P\cup Q$, where $P=\{y_0=y_1=y_2=0\}$ and $Q$ is a smooth
+quadric. The image of the actual proper pushforward map
+\begin{equation}\label{eq:global-map}
+ \bigoplus_{\lambda\in\PP^1(\CC)}\CH_2(S_\lambda)
+ \longrightarrow\CH^2(X)
+\end{equation}
+is $\ZZ[P]\oplus\ZZ[Q]$. Its Gram matrix is
+\[
+ \begin{pmatrix}3&-2\\-2&4\end{pmatrix},
+ \qquad P+Q=H\text{ in }\CH^2(X).
+\]
+Its primitive cohomological image is the line generated by
+$\pi=P-H/3$, with $\pi^2=8/3$.
+The plane $P'=\{x_0+i y_0=y_1=y_2=0\}$ gives
+\[
+ \alpha=2P'+P-H,\qquad
+ \alpha\cdot H=\alpha\cdot P=\alpha\cdot Q=0,
+ \quad \alpha^2=8.
+\]
+Thus every fibre-component class in this pencil fails to detect the
+nonzero primitive algebraic class $\cl(\alpha)$.
+\end{theorem}
+
+\begin{theorem}[A relative projector and its exact limitation]\label{thm:projector}
+Let $B$ be the open subset of
+$\bigl(\operatorname{Sym}^3(\CC^2)^*\bigr)^3$ on which each of the
+three binary forms $f_0,f_1,f_2$ has distinct projective roots, and let
+\[
+ \calX=\{f_0(x_0,y_0)+f_1(x_1,y_1)+f_2(x_2,y_2)=0\}
+ \subset\PP^5\times B.
+\]
+Let $C_i\to B$ select a root of $f_i$ and $C=C_0\times_B C_1\times_B C_2$.
+Over the cover ordering all roots, write $P_a$ for the plane indexed by
+$a\in\{0,1,2\}^3$. With $J$ the $3$ by $3$ all-ones matrix, put
+\[
+ T=J/3,\qquad A=I-T,\qquad E=A^{\otimes3}.
+\]
+The correspondence
+\begin{equation}\label{eq:K-weighted}
+ K=\frac19\sum_{a,b}E_{ab}\,[P_a]\times_B[P_b]
+\end{equation}
+descends to $\CH^4(\calX\times_B\calX)_\QQ$ and satisfies $K^2=K$
+there. Its motive is isomorphic to the tensor product of the three
+augmentation Artin motives of $C_i/B$, tensored with $\Tate^2$;
+$\Tate$ denotes the Lefschetz motive with Betti realization $\QQ(-1)$.
+Its fibrewise Betti image has rank eight and is primitive.
+On every fibre,
+\begin{equation}\label{eq:K-simple}
+ K=\frac19\sum_a[P_a]\times[P_a]-\frac13H\times H,
+ \qquad K_*P_a=P_a-H/3
+\end{equation}
+in Chow. In particular $K_*\alpha=\alpha$ in $\CH^2(X)_\QQ$.
+On the fibre \eqref{eq:X}, label the root equations
+$\ell_{i0}=y_i$, $\ell_{i1}=x_i+i y_i$, $\ell_{i2}=x_i-i y_i$, and put
+\begin{equation}\label{eq:beta}
+ R=\{x_1=-x_0,\ y_1=-y_0,\ y_2=0\},\qquad
+ \beta=3[R]+\sum_{a=0}^2[P_{aa0}]-2H.
+\end{equation}
+Then
+\[
+ \beta\cdot H=0,\qquad \beta\cdot P_a=0\text{ for every }a,
+ \qquad \beta^2=12,\qquad K_*\beta=0\text{ in }\CH^2(X)_\QQ.
+\]
+\end{theorem}
+
+Theorems \ref{thm:pencil} and \ref{thm:projector} concern specified
+families of cycles. They do not quantify over all possible pencils,
+Hilbert-scheme components, or algebraic correspondences on a variety.
+In particular their negative assertions are not counterexamples to the
+Hodge conjecture.
+
+\subsection{Closest prior work}
+
+The plane lattice $\langle H,P\rangle$ of discriminant eight is classical;
+Hassett gives it in \cite[\S4.1.1]{Hassett2000}. The residual-quadric
+identity and projection from a plane are explicitly described in
+\cite[\S3]{Hassett1999}. We give the concrete equations and all
+intersections here to identify the actual map being tested.
+
+The most direct predecessor for the second theorem is
+Degtyarev--Shimada \cite[Corollary 1.6 and \S4.6]{DS}. Their family is
+exactly a sum of binary forms. For $r$ degree-$d$ blocks, the $d^r$
+root-choice $(r-1)$-planes generate a primitive integral sublattice of
+rank $1+(d-1)^r$. Our $27$-plane rank-nine calculation is its
+$r=d=3$ instance. The present rational Chow formulas do not supersede
+that stronger integral lattice result.
+
+Yang--Yu \cite[\S6.1, Lemmas 6.1--6.2 and Proposition 6.3]{YY} give
+the $405$ planes on the Fermat cubic, their intersection rules, and
+$21$ planes generating its full algebraic Hodge lattice. Every fibre of
+our binary-cubic family is projectively isomorphic to that Fermat cubic.
+Thus the rank-eight primitive image omits twelve known algebraic
+primitive directions. More broadly, Zucker \cite[Introduction and
+\S3]{Zucker} already proved rational HC for every smooth cubic fourfold.
+
+Projectors obtained by inverting an algebraic intersection pairing are
+standard; compare the explicit construction in
+Iyer--M\"uller-Stach \cite[Lemma 5.2, proof]{IMS}.
+Finite-\'etale descent of relative rational Chow motives, including
+invariant idempotents and Artin motives, is stated and proved in
+Laga--Shnidman \cite[\S4.4, Lemma 4.1, Corollary 4.2; \S4.7,
+Lemma 4.3]{LS}. Our relative proof is included, so these references
+serve as precise attribution rather than unexpanded existence inputs.
+
+\section{The actual pencil and all of its fibres}\label{sec:pencil}
+
+\subsection{Smooth ambient fourfold and flat incidence family}
+
+The partial derivatives of the equation of $X$ are
+$2x_i y_i$ and $x_i^2+3y_i^2$. For each $i$ they vanish simultaneously
+only if $x_i=y_i=0$. Thus the affine cone has no critical point away
+from its vertex, and $X$ is smooth.
+
+In the fixed hyperplane $y_0=y_2$, use coordinates
+\[
+ a=x_0,\quad b=x_1,\quad c=x_2,\quad z=y_0=y_2,\quad w=y_1.
+\]
+The threefold $Y=X\cap\{y_0=y_2\}$ is
+\begin{equation}\label{eq:Y}
+ z(a^2+c^2+2z^2)+w(b^2+w^2)=0\quad\text{in }\PP^4.
+\end{equation}
+The hyperplanes $s(w-z)+ta=0$ form a $\PP^3$-bundle over $\PP^1$:
+it is the projectivization of the kernel of the surjection
+\[
+ \OO_{\PP^1}^{\oplus5}\longrightarrow\OO_{\PP^1}(1),
+ \qquad(a,b,c,z,w)\longmapsto ta-sz+sw.
+\]
+The cubic in \eqref{eq:Y} restricts nontrivially to every fibre, as can
+also be seen from the term $zc^2$. Hence its vanishing defines a
+relative Cartier divisor with the same cubic-surface Hilbert polynomial
+on every fibre. The relative Cartier exact sequence is fibrewise exact,
+so $\calS\to\PP^1$ is flat. It is projective by construction.
+
+On $s=1$ write the affine parameter as $t$ and set $w=z-ta$. The fibre
+polynomial is
+\begin{equation}\label{eq:Ft}
+ F_t=z(a^2+c^2+2z^2)+(z-ta)\bigl(b^2+(z-ta)^2\bigr).
+\end{equation}
+At $t=0$ this factors as
+\[
+ F_0=z(a^2+b^2+c^2+3z^2).
+\]
+The first factor is $P$; the second defines a nondegenerate quadric $Q$.
+They meet along the smooth conic $z=a^2+b^2+c^2=0$.
+The factorization has multiplicity one, and therefore
+$[P]+[Q]=H$ in integral Chow.
+
+\subsection{Classification of the other singular fibres}
+
+For $t\ne0$, a singular point of $S_t$ satisfies, with $w=z-ta$,
+\begin{equation}\label{eq:critical}
+ wb=0,\quad zc=0,\quad
+ 2za-t(b^2+3w^2)=0,\quad
+ a^2+c^2+6z^2+b^2+3w^2=0.
+\end{equation}
+There is no solution with $z=0$. If $a=0$ too, these equations force
+$b=c=0$. If $a\ne0$, then $w=-ta\ne0$, so $b=0$ and the third
+equation forces $a=0$, a contradiction. Thus $z\ne0$ and $c=0$.
+
+If $w=0$, then $z=ta$, $a\ne0$, and the remaining equations become
+\[
+ b^2=2a^2,\qquad t^2=-\frac12.
+\]
+Each of these two parameter values has the two singular points
+$[a:b:c:z]=[1:\pm\sqrt2:0:t]$. On the chart $a=1$ the Hessian in
+$(b,c,z)$ is
+\[
+ \begin{pmatrix}0&0&2b\\0&2t&0\\2b&0&12t\end{pmatrix},
+ \qquad\det=-16t\ne0.
+\]
+They are ordinary double points.
+
+If $w\ne0$, then $b=c=0$ and $a\ne0$. Put $r=z/a$. The homogeneous
+Euler identity shows that \eqref{eq:critical} is equivalent to
+$g_t(r)=g_t'(r)=0$, where
+\begin{equation}\label{eq:gt}
+ g_t(r)=3r^3-3tr^2+(1+3t^2)r-t^3.
+\end{equation}
+The usual cubic discriminant formula gives
+\begin{equation}\label{eq:disc}
+ \disc_r(g_t)=-3D(t^2),\qquad
+ D(u)=36u^3+36u^2+33u+4.
+\end{equation}
+Here
+\[
+ \disc(D)=-1990656,\qquad D(0)=4,\qquad D(-1/2)=-8.
+\]
+Consequently there are six distinct nonzero parameters in this case,
+disjoint from the preceding two. A triple root would require
+$r=t/3$ and $t^2=-1/2$, but
+$g_t(t/3)=t(3-2t^2)/9\ne0$ there. Each of these six fibres has one
+double root. In the affine equation the transverse quadratic
+coefficients in $b,c$ are $w,z$, both nonzero, and $g_t''(r)\ne0$;
+hence that singularity is a node.
+
+At infinity, $a=0$ and the equation is
+\[
+ z(c^2+2z^2)+w(b^2+w^2)=0.
+\]
+The separate binary gradient pairs force $z=c=w=b=0$, which is not a
+projective point. This fibre is smooth.
+
+We have proved that every fibre except $S_0$ has a finite singular
+locus. A reducible cubic surface in $\PP^3$ has two components
+intersecting along a curve, on which the product equation is singular.
+A nonreduced cubic is singular along its repeated component. Thus
+every noncentral fibre is reduced and irreducible. This also proves
+directly, without a computer-algebra hypothesis, that $S_1$ and $S_2$
+are smooth.
+
+\subsection{The total space is not a smooth Lefschetz pencil}
+
+The base curve in $Y$ is
+\[
+ a=0,\quad w=z,\quad z(b^2+c^2+3z^2)=0.
+\]
+It is a line and a smooth conic meeting in two points. The fixed
+threefold $Y$ has two singular points
+$[a:b:c:z:w]=[1:0:\pm i:0:0]$.
+The total incidence threefold $\calS$ has four singular points, all
+on $S_0$. Indeed its additional derivative, restricted to the singular
+conic of $S_0$, is $-ab^2$. The four points are
+\[
+ [1:0:\pm i:0:0],\qquad[0:1:\pm i:0:0].
+\]
+For the other singular fibres, the extra derivative
+$-a(b^2+3w^2)$ is nonzero at the points just listed in the fibre
+classification. No smooth-total-space or Picard--Lefschetz assertion
+is used below.
+
+\section{The pushforward, its intersection matrix, and a missed class}
+\label{sec:pushforward}
+
+The top Chow group of a surface is free on its irreducible components:
+there are no subvarieties of dimension three on which to take rational
+equivalences of two-cycles. Every integral fibre therefore contributes
+its fundamental class $H$, and the central fibre contributes $P,Q$.
+This proves that the image of \eqref{eq:global-map} is generated by
+$P,Q$.
+
+The normal bundle sequence for a plane in a smooth cubic fourfold is
+\begin{equation}\label{eq:plane-normal}
+ 0\longrightarrow N_{P/X}\longrightarrow\OO_P(1)^{\oplus3}
+ \longrightarrow\OO_P(3)\longrightarrow0.
+\end{equation}
+It gives $c_1(N_{P/X})=0$ and $c_2(N_{P/X})=3h^2|_P$.
+The self-intersection formula and degree give
+\[
+ P^2=3,\qquad P\cdot H=1,\qquad H^2=3.
+\]
+Since $Q=H-P$, we obtain $P\cdot Q=-2$ and $Q^2=4$. The determinant
+of their Gram matrix is eight, so they are independent in cohomology
+and hence in integral Chow. This proves the image statement of
+Theorem~\ref{thm:pencil}.
+
+For an independent excess-intersection check, $Q\subset\PP^5$ is a
+complete intersection of type $(1,1,2)$, and
+\[
+ c(N_{Q/X})=\frac{(1+h)^2(1+2h)}{1+3h}
+ =1+h+2h^2+\cdots.
+\]
+Thus $Q^2=2\deg Q=4$. On the intersection conic $C=P\cap Q$,
+$\deg c_1(N_{Q/X}|_C)=2$ and $\deg c_1(N_{C/P})=4$; the excess
+line bundle has degree $-2$. This reproduces $P\cdot Q$.
+
+Primitive projection gives
+\[
+ \pr(aP+bQ)=(a-b)\pi,\qquad
+ \pi=P-H/3,\qquad \pi^2=8/3.
+\]
+An actual Chow projector onto this direction is
+\begin{equation}\label{eq:pencil-projector}
+ \Pi_{\rm pen}=\frac38\pi\times\pi\in\CH^4(X\times X)_\QQ.
+\end{equation}
+Formula \eqref{eq:corr-action} proves its idempotence in Chow.
+
+The factorization $y_0(x_0^2+y_0^2)=y_0(x_0+i y_0)(x_0-i y_0)$
+shows $P'\subset X$. The two planes $P,P'$ meet cleanly in a line $L$.
+The excess normal sequence is
+\[
+ 0\longrightarrow N_{L/P}\longrightarrow N_{P'/X}|_L
+ \longrightarrow \mathcal E\longrightarrow0.
+\]
+The first bundle is $\OO_L(1)$ and the middle bundle has first Chern
+class zero by \eqref{eq:plane-normal}. Hence $\deg c_1(\mathcal E)=-1$,
+so $P\cdot P'=-1$. Also $(P')^2=3$ and $P'\cdot H=1$.
+For $\alpha=2P'+P-H$, direct expansion now gives
+\begin{equation}\label{eq:alpha-pairings}
+ \alpha\cdot H=0,\quad \alpha\cdot P=0,\quad
+ \alpha\cdot Q=0,\quad \alpha^2=8,\quad \alpha\cdot P'=4.
+\end{equation}
+Its cohomology class is therefore nonzero, primitive, and algebraic.
+The Chow action $(\Pi_{\rm pen})_*\alpha=0$ follows directly from the
+zero intersection degree, not from an assertion that homological and
+rational equivalence coincide.
+
+\begin{remark}[Exact scope under resolution]
+If $\widetilde{\calS}\to\calS$ is a proper modification over $\PP^1$,
+any vertical surface maps into a single $S_\lambda$. Its pushforward to
+$X$ is either zero by dimension, or an integral multiple of a
+two-dimensional fibre component. Thus resolving the pencil does not
+enlarge this particular component image. This statement says nothing
+about horizontal families of curves or other cycles on a resolution.
+\end{remark}
+
+\subsection{The standard quadric fibration in these coordinates}
+
+Projection from $P$ is resolved by blowing up $P$. Substituting
+$y_i=\lambda u_i$ and removing the factor $\lambda$ gives, over
+$[u_0:u_1:u_2]\in\PP^2$, the residual quadric
+\begin{equation}\label{eq:quadric-fibration}
+ u_0x_0^2+u_1x_1^2+u_2x_2^2+
+ \lambda^2(u_0^3+u_1^3+u_2^3)=0.
+\end{equation}
+The central $Q$ above is the fibre $u=(1,1,1)$. The determinant is
+\[
+ u_0u_1u_2(u_0^3+u_1^3+u_2^3).
+\]
+This sextic is reducible. Thus the smooth-discriminant hypotheses used
+in the usual construction of an associated double-cover K3 surface
+must not be imported into this example. The general quadric-bundle
+equations, with their hypotheses, are treated in
+\cite[\S4.2, equations (5)--(8)]{HVV}. Our proof needs only the residual
+surface itself.
+
+\section{The root planes: Chow relations before linear algebra}
+\label{sec:planes}
+
+The coefficient space $B$ in Theorem~\ref{thm:projector} uses actual
+binary forms, not independently projectivized forms; otherwise their
+sum would not define a hypersurface. It is smooth and connected, being
+a nonempty open subset of affine $12$-space.
+A binary cubic with simple projective roots has no nonzero common zero
+of its two derivatives. Indeed Euler's identity would first make that
+point a root, and the two derivatives would make it multiple. Thus
+the family $\calX/B$ is smooth and projective.
+
+Each $C_i\subset B\times\PP^1$ is finite \'etale of degree three.
+The cover ordering the three roots in each block has group $S_3^3$
+and degree $6^3$. It is connected: the ordered configurations of three
+distinct points of $\PP^1$ are connected, and choosing the nonzero
+scalar of a form is a connected $\CC^*$-fibre. The three blocks vary
+independently. The universal plane over
+$C=C_0\times_B C_1\times_B C_2$ is the projectivization of the sum
+of the three selected root lines in the fixed six-dimensional vector
+space. It is a $\PP^2$-bundle and yields a well-defined cycle
+\[
+ \Gamma\in\CH^2(C\times_B\calX).
+\]
+This is the actual finite Hilbert incidence used in the construction.
+
+\begin{lemma}[Marginal relations]\label{lem:marginal}
+On each fibre, with $a,b,c\in\{0,1,2\}$,
+\begin{equation}\label{eq:marginals}
+ \sum_a[P_{abc}]=H,\quad
+ \sum_b[P_{abc}]=H,\quad
+ \sum_c[P_{abc}]=H
+\end{equation}
+in integral $\CH^2$. In particular $\sum_{a,b,c}[P_{abc}]=9H$.
+\end{lemma}
+\begin{proof}
+Fix the roots in two blocks and intersect the hypersurface with their
+two linear hyperplanes. The remaining equation is the third binary
+cubic. Its three distinct linear factors define the three indicated
+planes with multiplicity one. The complete intersection has class
+$h^2$. Summing over the two fixed indices proves the total relation.
+\end{proof}
+
+Two planes whose indices differ in $k$ positions meet in a plane,
+line, point, or the empty set, as $k=0,1,2,3$. The self-intersection
+is three by \eqref{eq:plane-normal}. The line case is the same clean
+excess calculation as for $P,P'$. At a point the tangent planes have
+zero intersection in $T_xX$, so they meet transversely. Thus the Gram
+matrix is
+\begin{equation}\label{eq:M}
+ M_{ab}=\begin{cases}3&k=0,\\-1&k=1,\\1&k=2,\\0&k=3.\end{cases}
+\end{equation}
+
+\begin{lemma}[Exact Chow span and matrix decomposition]\label{lem:span}
+Put $V=\QQ^{\{0,1,2\}^3}$ and
+$\Phi:V\to\CH^2(X_f)_\QQ$, $e_a\mapsto[P_a]$. Then
+\begin{equation}\label{eq:matrix-identity}
+ M=9(T^{\otimes3}+E),\qquad E^2=E,\qquad\rk E=8.
+\end{equation}
+Moreover
+\begin{equation}\label{eq:PhiE}
+ \Phi E(e_a)=P_a-H/3,\qquad
+ \Phi(T^{\otimes3})(e_a)=H/3,
+ \qquad\ker\Phi=\ker M.
+\end{equation}
+Consequently the span of these planes has dimension nine in rational
+Chow as well as in cohomology; its primitive span has dimension eight.
+\end{lemma}
+\begin{proof}
+If $a,b$ agree in $3-k$ positions, then
+$E_{ab}=(2/3)^{3-k}(-1/3)^k$. The entry of
+$9(T^{\otimes3}+E)$ is
+$(1+(-1)^k2^{3-k})/3$, giving \eqref{eq:M}.
+Since $T,A$ are complementary idempotents of ranks one and two,
+$T^{\otimes3},E$ are orthogonal idempotents of ranks one and eight.
+
+Let $T_i$ average the $i$th coordinate. By
+Lemma~\ref{lem:marginal}, applying $\Phi$ to any nonempty product
+of $T_i$ on $e_a$ gives $H/3$. Expanding
+$E=(1-T_0)(1-T_1)(1-T_2)$ proves the first two identities in
+\eqref{eq:PhiE} and $\Phi=\Phi(T^{\otimes3}+E)$.
+If $Mc=0$, its two orthogonal idempotent components vanish, so
+$\Phi c=0$. Conversely $\Phi c=0$ implies $Mc=0$ by intersecting
+with every $P_a$. This proves the kernel equality in Chow. The same
+argument applies to cohomology, where the nonsingular rank-nine
+pairing proves independence. No general injectivity theorem for the
+cycle-class map is needed.
+\end{proof}
+
+\section{Chow idempotence, relative descent, and the Artin summand}
+\label{sec:relative}
+
+\subsection{The fixed-fibre Chow calculation}
+
+Set $\lambda_a=P_a-H/3$. Lemma~\ref{lem:span} gives
+\[
+ \lambda_a\cdot\lambda_b=M_{ab}-1/3=9E_{ab}.
+\]
+Also $\Phi E=\Phi-\Phi T^{\otimes3}$. Since $E$ is symmetric and
+idempotent, these Chow identities give
+\begin{align}
+ K&=\frac19\sum_{a,b}E_{ab}P_a\times P_b
+   =\frac19\sum_a\lambda_a\times\lambda_a \notag\\
+  &=\frac19\sum_aP_a\times P_a-\frac13H\times H.
+ \label{eq:K-forms}
+\end{align}
+The equality of these expressions uses marginal Chow relations, not
+just equality of their cohomological actions. Directly from
+$EME=9E$ and \eqref{eq:corr-action},
+\[
+ K\circ K=\frac1{81}\sum_{a,b}(EME)_{ab}P_a\times P_b=K
+ \quad\text{in }\CH^4(X_f\times X_f)_\QQ.
+\]
+Its image in cohomology is exactly the primitive plane span: it
+annihilates $H$, and $K_*\lambda_a=\lambda_a$.
+The same calculation in Chow gives $K_*P_a=\lambda_a$. As $P,P'$
+belong to the chosen root-plane configuration,
+\[
+ K_*\alpha=2(P'-H/3)+(P-H/3)=\alpha.
+\]
+In particular $\Pi_{\rm pen}$ and $K$ satisfy
+$K\circ\Pi_{\rm pen}=\Pi_{\rm pen}\circ K=\Pi_{\rm pen}$ in Chow.
+
+\subsection{The global relative identity}
+
+For a degree-three root cover $C_i/B$, the correspondence
+\[
+ a_i=\Delta_{C_i/B}-\frac13[C_i\times_B C_i]
+\]
+is an idempotent of the relative Artin motive $h(C_i/B)$. On $C/B$
+put
+\[
+ e=a_0\otimes a_1\otimes a_2,\qquad
+ t_C=\frac1{27}[C\times_B C].
+\]
+On an ordered-root cover these have coefficient matrices $E$ and
+$T^{\otimes3}$.
+
+\begin{lemma}\label{lem:relative-gram}
+The actual universal-plane incidence satisfies
+\begin{equation}\label{eq:relative-gram}
+ {}^t\Gamma\circ\Gamma=9(t_C+e)
+ \quad\text{in }\CH^0(C\times_B C)_\QQ.
+\end{equation}
+\end{lemma}
+\begin{proof}
+After ordering the roots, the $(a,b)$ entry is the proper pushforward
+\[
+ \pi_*([P_a]\cdot[P_b])\in\CH^0(\widetilde B).
+\]
+The product has relative codimension four and $\pi$ has relative
+dimension four. Its degree on every fibre is $M_{ab}$, so it equals
+$M_{ab}[\widetilde B]$ on each connected component.
+There is no term of positive codimension on the base in this group.
+Equivalently, codimension-zero Chow groups of a smooth scheme are
+free on its connected components, and restriction to the geometric
+generic fibre of a finite \'etale cover detects these coefficients.
+Equation \eqref{eq:matrix-identity} proves the identity after the
+cover. It descends because finite-flat pullback followed by
+pushforward is multiplication by the cover degree, and thus pullback
+is injective with rational coefficients.
+\end{proof}
+
+Regard $\Gamma$ as a morphism from $h(C/B)\otimes\Tate^2$ to
+$h(\calX/B)$. Define
+\[
+ \iota=\Gamma e,\qquad \rho=\frac19e\,{}^t\Gamma.
+\]
+Lemma~\ref{lem:relative-gram} gives
+\[
+ \rho\iota=e,
+ \qquad K=\iota\rho=\frac19\Gamma e\,{}^t\Gamma,
+ \qquad K^2=K.
+\]
+This proves the stated relative motivic isomorphism, including the
+left inverse, entirely in rational Chow correspondences. The Betti
+local system is
+\[
+ \bigl(\ker(\QQ^3\xrightarrow{\rm sum}\QQ)\bigr)^{\otimes3}
+ \otimes\QQ(-2),
+\]
+with the three $S_3$ factors acting separately. Its rank is eight.
+
+For a description without motivic notation, on the ordered-root
+cover use \eqref{eq:K-weighted}. Its coefficient
+$E_{ab}=\prod_{j=0}^2(\delta_{a_jb_j}-1/3)$ depends only on equality
+of the two selected roots in each block. It is invariant under the
+deck group. If $p$ denotes the base-change map on the relative
+product, $(1/6^3)p_*K_{\widetilde B}$ has pullback $K_{\widetilde B}$,
+because $p^*p_*K_{\widetilde B}=\sum_g g_*K_{\widetilde B}$.
+This is the same descended correspondence.
+
+\subsection{Relative marginal relations and the fibrewise pitfall}
+
+The simplification \eqref{eq:K-simple} also holds relatively with
+rational coefficients here. To check the line-bundle issue explicitly,
+on the ordered-root cover let $L_{ia}\subset\OO^2$ be the root line
+in block $i$. Distinct roots give
+$L_{ia}\oplus L_{ib}\simeq\OO^2$ for $a\ne b$. For three roots,
+their first Chern classes satisfy
+$c_a+c_b=c_a+c_c=c_b+c_c=0$. Thus $2c_a=0$ and every $c_a$ vanishes
+in rational Chow. The hyperplane requiring the $i$th block to lie
+in $L_{ia}$ has class $h-c_a=h$. Intersecting two such hyperplanes
+proves the marginal relations in relative rational Chow. They imply
+\eqref{eq:K-forms} there, and finite \'etale descent gives the result
+over $B$. Integral relative marginal relations are not asserted.
+
+\begin{remark}[Why fibrewise idempotence alone is insufficient]
+Let $B=\PP^1$, $X_0=\PP^1\times B$, and
+$q:X_0\times_B X_0\to B$. For a point divisor $D$ on $B$ put
+$N=q^*[D]\in\CH^1(X_0\times_B X_0)$.
+Then $N\ne0$, every fibre restriction of $N$ is zero, and $N^2=0$
+under correspondence composition: both pulled-back factors in the
+triple product come from $D$, whose square on $B$ is zero. Therefore
+$(\Delta+N)|_b=\Delta_b$ for all $b$, but
+$(\Delta+N)^2=\Delta+2N\ne\Delta+N$.
+The relative conclusion above rests on
+Lemma~\ref{lem:relative-gram}, not on fibrewise testing alone.
+\end{remark}
+
+\subsection{Vectors and endomorphisms have different invariants}
+
+The $S_3^3$ action is transitive on the $27$ root choices, so an
+invariant coefficient vector is constant. Its cycle is a multiple
+of $\sum P_a=9H$. More intrinsically, the primitive representation
+$(\ker\rm sum)^{\otimes3}$ has no invariants, since invariance under
+the first $S_3$ factor already forces zero. Exactness of taking
+invariants over $\QQ$ gives the same conclusion on the plane span.
+In contrast, its identity endomorphism is invariant. The projector
+$K$ realizes that identity through algebraic incidences.
+This is the precise reason that taking a trace of individual cycles
+and descending a projector have different outcomes.
+
+\section{An explicit class missed by the descended projector}
+\label{sec:second-witness}
+
+Use the root labels of Theorem~\ref{thm:projector} on the original
+fourfold \eqref{eq:X}. The plane
+$R=\{x_1=-x_0,y_1=-y_0,y_2=0\}$ lies on $X$, because the first two
+binary cubics cancel and the third vanishes. It is distinct from
+every $P_{abc}$.
+
+On $R$, the first two selected-root equations are compatible with a
+nonzero first block precisely when $a=b$, while the last block has a
+free coordinate precisely when $c=0$. Thus $R\cap P_{abc}$ is a line
+if both conditions hold, a point if exactly one holds, and empty if
+neither holds. Its intersection vector is
+\begin{equation}\label{eq:v}
+ v_{abc}=R\cdot P_{abc}
+ =\delta_{ab}+\delta_{c0}-3\delta_{ab}\delta_{c0}.
+\end{equation}
+There are three entries $-1$, twelve entries $1$, and twelve entries
+$0$. Consequently
+\begin{equation}\label{eq:v-checks}
+ \sum v=9,\quad v^tv=15,\quad
+ Ev=v-\tfrac13\mathbf1,\quad Mv=9v.
+\end{equation}
+The third identity follows by expanding
+$-3(\delta_{ab}-1/3)(\delta_{c0}-1/3)$; the fourth follows from
+\eqref{eq:matrix-identity}.
+
+Let $S=P_{000}+P_{110}+P_{220}$. The marginal relations give
+\[
+ \sum_{a,b,c}v_{abc}P_{abc}=6H-3S.
+\]
+Therefore
+\[
+ 3\beta=9R-\sum v_{abc}P_{abc}.
+\]
+Pairing with each $P_a$ and using $Mv=9v$ proves
+$\beta\cdot P_a=0$. Also $\beta\cdot H=0$. The three distinct
+planes in $S$ differ in two root positions, hence pair in degree one;
+each pairs with $R$ in degree $-1$. Thus
+\[
+ S^2=15,\quad R\cdot S=-3,\quad S\cdot H=3,
+ \quad R^2=3,
+\]
+and
+\[
+ \beta^2=(3R+S-2H)^2=27+15+12-18-12-12=12,
+ \qquad\beta\cdot R=4.
+\]
+This proves nonvanishing and primitiveness in cohomology. Finally
+\eqref{eq:K-simple} and the zero intersection degrees prove
+$K_*\beta=0$ already in $\CH^2(X)_\QQ$.
+
+\begin{remark}
+The two witnesses test different claims. The class $\alpha$ is missed
+by the pencil and recovered by $K$. The class $\beta$ is missed by
+every one of the $27$ planes and by $K$. Both are explicitly algebraic
+from the outset. Neither is an unknown target representative supplied
+as an input to an algebraicity argument.
+\end{remark}
+
+\section{The general binary-form calculation and its standard scope}
+\label{sec:general-binary}
+
+The following derivation explains the constants in the cubic example.
+It is included as a self-contained extension of the calculation, with
+the prior rank theorem of \cite{DS} expressly retained.
+
+Let $r\ge2$, $d\ge3$, and
+\[
+ X_f=\{f_1(x_1,y_1)+\cdots+f_r(x_r,y_r)=0\}\subset\PP^{2r-1},
+\]
+where every $f_i$ is a degree-$d$ binary form with distinct roots.
+The same gradient argument proves smoothness. The $d^r$ root planes
+have dimension $r-1$ and middle codimension $r-1$.
+
+If two root planes agree in $c>0$ blocks, their clean intersection is
+$\PP^{c-1}$. The excess normal bundle has total Chern class
+\[
+ \frac{(1+h)^c}{1+dh}.
+\]
+Indeed the normal class of one plane in $X_f$ is
+$(1+h)^r/(1+dh)$ and the normal class of the intersection in the other
+plane is $(1+h)^{r-c}$. The coefficient in degree $c-1$ is
+\begin{equation}\label{eq:general-pairing}
+ \sum_{j=0}^{c-1}\binom cj(-d)^{c-1-j}
+ =\frac{1-(1-d)^c}{d}.
+\end{equation}
+For $c=0$ the planes are disjoint and the same formula gives zero.
+
+With $T_d=J_d/d$ and $E_d=(I_d-T_d)^{\otimes r}$, comparison of
+entries yields
+\begin{equation}\label{eq:general-M}
+ M=d^{r-1}\bigl(T_d^{\otimes r}+(-1)^{r-1}E_d\bigr).
+\end{equation}
+The primitive eigenvalue is $\lambda=(-d)^{r-1}$ and its multiplicity
+is $(d-1)^r$. Intersecting $r-1$ selected-root hyperplanes gives the
+integral marginal relation $\sum_{a_i}P_a=h^{r-1}$ on a fibre.
+Inclusion--exclusion gives
+$\Phi E_d(e_a)=P_a-h^{r-1}/d$. As before,
+\begin{equation}\label{eq:general-K}
+ K_{d,r}=\lambda^{-1}\Gamma E_d\,{}^t\Gamma
+\end{equation}
+is an actual relative rational Chow projector. Its source is the
+tensor product of the $r$ degree-$d$ augmentation Artin motives,
+with Tate twist $r-1$. This follows from the codimension-zero
+relative Gram identity exactly as in
+Lemma~\ref{lem:relative-gram}.
+
+Thus the construction has a general, explicit form. Its Betti rank
+is already the primitive part of Degtyarev--Shimada's theorem, whose
+integral primitivity assertion is not reproved here. The matrix is
+also naturally expressed through the tensor idempotents of the
+Hamming configuration, but no theorem on association schemes is
+needed for the proof.
+
+For degree three, every binary cubic with three distinct roots can
+be carried by a projective change of two variables to $u^3+v^3$,
+up to a nonzero scalar. Taking a cube root absorbs the scalar.
+Independent changes in the three blocks make every fibre of
+Theorem~\ref{thm:projector} a Fermat cubic. For the explicit original
+form one can check directly that
+\[
+ u=2^{-1/3}(y+x/\sqrt3),\qquad
+ v=2^{-1/3}(y-x/\sqrt3)
+ \quad\Longrightarrow\quad u^3+v^3=y^3+yx^2.
+\]
+Hence variation of its root labels does not give a new moduli family
+of cubic fourfolds, despite its nontrivial finite monodromy.
+
+\section{An independent earlier obstruction: spectral transfer loses a class}
+\label{sec:spectral}
+
+\begin{theorem}\label{thm:spectral}
+There is a smooth affine algebraic surface $Y$, a regular rank-one
+projector $P_0$ whose image has nonzero first Chern class, and
+arbitrarily small regular matrix perturbations $A_\eps$ on a compact
+deformation retract $K\subset Y$ with the following properties.
+The near-one analytic spectral line of $A_\eps$ is homotopic on $K$
+to $\im P_0$. Its algebraic spectral cover over an open neighbourhood
+$Y^\circ\supset K$ is connected and finite \'etale. The algebraic
+direct image of the corresponding eigenline is nevertheless the
+trivial rank-two bundle on $Y^\circ$.
+\end{theorem}
+\begin{proof}
+Take
+\[
+ Y=\{x^2+y^2+z^2=1\}\subset\CC^3,\qquad
+ H_0=\begin{pmatrix}z&x-iy\\x+iy&-z\end{pmatrix},\qquad
+ P_0=\frac{I+H_0}{2}.
+\]
+Since $H_0^2=I$ and $\operatorname{tr}H_0=0$, $P_0$ is a regular
+rank-one idempotent. The real sphere $K=Y\cap\RR^3$ is a deformation
+retract. Explicitly, for a point $a+ib\in Y$ one has
+$|a|^2-|b|^2=1$ and $a\cdot b=0$. Set
+$n=a/\sqrt{1+|b|^2}$ and use the homotopy
+$\sqrt{1+s^2|b|^2}\,n+i s b$, $0\le s\le1$.
+
+On the north and south sphere charts the image line is spanned by
+\[
+ u_N=(1+z,x+iy),\qquad u_S=(x-iy,1-z).
+\]
+At the equator, $x+iy=e^{i\theta}$ and
+$u_N=e^{i\theta}u_S$. Its clutching function has winding number one,
+so $|\langle c_1(\im P_0),[K]\rangle|=1$. The sign depends on the
+orientation and line convention and is immaterial here.
+
+Choose rational $0<\eps<1/2$ and put
+\[
+ H_\eps=H_0+\eps\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ A_\eps=(I+H_\eps)/2,\quad
+ D_\eps=1+2\eps z+\eps^2.
+\]
+Then $H_\eps^2=D_\eps I$ and
+$\|A_\eps-P_0\|=\eps/2$ on $K$. There
+\[
+ (1-\eps)^2\le D_\eps\le(1+\eps)^2.
+\]
+The eigenvalues $(1\pm\sqrt{D_\eps})/2$ remain in disjoint clusters,
+and the positive-square-root projector is homotopic, through
+replacing $\eps$ by $s\eps$, to $P_0$. The square root is holomorphic
+on a sufficiently small complex neighbourhood of the compact sphere.
+
+The zero divisor of $D_\eps$ has
+\[
+ z=-\frac{1+\eps^2}{2\eps},\qquad
+ (x+iy)(x-iy)=-\frac{(1-\eps^2)^2}{4\eps^2}.
+\]
+It is a smooth irreducible $\CC^*$ and $D_\eps$ vanishes there to
+order one. Thus $D_\eps$ is not a square in $\CC(Y)$. On
+$Y^\circ=Y\setminus\{D_\eps=0\}$, the cover
+\[
+ p:\widetilde Y^\circ=\{\tau^2=D_\eps\}\longrightarrow Y^\circ
+\]
+is connected and finite \'etale of degree two. Define the algebraic
+line bundle
+\[
+ L_+=\im P_\tau,\qquad P_\tau=\frac{I+H_\eps/\tau}{2}.
+\]
+The deck involution sends $P_\tau$ to $P_{-\tau}=I-P_\tau$.
+Consider the algebraic sheaf maps
+\[
+ \OO_{Y^\circ}^2\longrightarrow p_*L_+,
+ \quad v\longmapsto P_\tau v,
+ \qquad
+ p_*L_+\longrightarrow\OO_{Y^\circ}^2,
+ \quad s(\tau)\longmapsto s(\tau)+s(-\tau).
+\]
+The two projectors are complementary and orthogonal, so these maps
+are inverse. Therefore $p_*L_+\simeq\OO_{Y^\circ}^2$.
+Its positive Chern character vanishes, whereas the analytically
+selected eigenline retains the nonzero class on $K$.
+\end{proof}
+
+\begin{remark}[Boundary terms and the exact failed implication]
+The discriminant misses $K$. Any algebraic $K$-class supported there
+restricts to zero on $K$. Therefore extending the transferred bundle
+across that divisor and adding supported terms cannot restore this
+selected topological class. The failed implication is that sufficiently
+close regular matrix approximation followed by \emph{full spectral
+transfer} must preserve a selected spectral subbundle's class.
+The theorem does not exclude a different approximation or descent
+datum: the unperturbed $P_0$ itself is already algebraic.
+\end{remark}
+
+\begin{proposition}[Transitive spectral cancellation]\label{prop:trace}
+Let $U$ be a smooth quasi-projective complex variety. Suppose on a
+finite \'etale Galois cover $\widetilde U\to U$ a trivial
+rank-$N$ bundle splits into algebraic eigenlines
+$L_1\oplus\cdots\oplus L_N$, and the deck group acts transitively
+on the eigenvalue labels. For an orbit $\Omega$ of $r$-element subsets,
+let $V_\Omega$ be the bundle on $U$ obtained by transferring the
+selected direct sum from the associated subset cover. Then
+\[
+ \operatorname{ch}(V_\Omega)=\rk(V_\Omega)=r|\Omega|
+ \quad\text{in }\CH^*(U)_\QQ.
+\]
+\end{proposition}
+\begin{proof}
+After pullback to $\widetilde U$, every $L_i$ occurs the same number
+$m=r|\Omega|/N$ of times, an integer by orbit counting. Thus the
+pullback of $V_\Omega$ is $\OO^{\oplus Nm}$. Finite-flat transfer
+makes pullback on rational Chow injective, proving the assertion.
+\end{proof}
+
+If the group is the full $S_N$, every positive-degree symmetric
+polynomial in the $c_1(L_i)$ also vanishes: the elementary symmetric
+polynomials are the Chern classes of their trivial sum. This is a
+further restriction on constructions using only invariant
+polynomials in those lines. It does not concern arbitrary cycles on
+the cover or on its compactification.
+
+\section{What the calculations establish, and what they leave open}
+\label{sec:scope}
+
+For a smooth projective $2p$-fold, let $Z_1,\ldots,Z_m$ be
+independently constructed rational algebraic cycles of codimension
+$p$ whose cohomology classes are primitive and linearly independent.
+The Hodge--Riemann bilinear relations make their middle intersection
+matrix $G$ definite up to the sign $(-1)^p$, hence invertible. The
+standard correspondence
+\[
+ \Pi_Z=\sum_{i,j}(G^{-1})_{ij}Z_i\times Z_j
+\]
+is idempotent in Chow by \eqref{eq:corr-action}, with the evident
+dimension-$2p$ interpretation. Its Betti image is their span.
+Constructing this projector adds no new independent cycle classes.
+
+Writing
+\[
+ \mathcal H=H^{2p}(X,\QQ)\cap H^{p,p}(X)\cap H^{2p}(X,\QQ)_{\rm prim},
+\]
+the equality $\im(\Pi_Z|_{\mathcal H})=\mathcal H$ is equivalent to
+the absence of a nonzero element of $\mathcal H$ orthogonal to all
+the $Z_i$. This is a substantive extra assertion. A single nonzero
+pairing, or the existence of an invariant projector, does not imply
+it. The two explicit witnesses above show the failure of exhaustive
+detection for the two specific constructions.
+
+The full project target remains the rational Hodge conjecture for
+\emph{every} smooth projective complex variety and every codimension.
+Nothing proved here supplies exhaustive detection for that target.
+Nor does the spectral example disprove the existence of a suitable
+algebraic representative by a different method. The obstruction is
+to the specified transfer operation, on an input already known to be
+algebraic.
+
+\paragraph{Assessment of independent usefulness and publication.}
+The all-fibre calculation, the two explicit missed classes, the exact
+Chow action, and the relative composition proof survive scrutiny and
+are usable as tests of proposed detection methods. Their constants
+and witnesses are fully reproducible. The underlying plane lattice,
+the full binary-form rank formula, and the inverse-pairing/descent
+principles are established mathematics. The searches performed do
+not demonstrate that the particular packaging or explicit pencil is
+absent from the literature. Accordingly this manuscript is a
+specialist note and a potential expository
+contribution; an independently novel research theorem suitable for
+publication has not been established by this extraction. No
+publication recommendation is inferred from a missing identical
+equation in a search result.
+
+\section*{AI involvement}
+AI assistance from OpenAI ChatGPT (GPT-6 Astra Pro) was used for
+source retrieval, reconstruction, symbolic computations, drafting,
+and internal adversarial proof checks. The parallel checks were
+performed by AI agents, not by external referees. No independent
+external validation or human peer review is asserted. The only
+byline identifiers are the two email addresses displayed on the
+title page.
+
+\begin{thebibliography}{99}
+\bibitem{DS} A. Degtyarev and I. Shimada,
+\emph{On the topology of projective subspaces in complex Fermat varieties},
+J. Math. Soc. Japan \textbf{68} (2016), 975--996.
+\href{https://doi.org/10.2969/jmsj/06830975}{doi:10.2969/jmsj/06830975}.
+\href{https://www.jstage.jst.go.jp/article/jmath/68/3/68_975/_pdf}{Publisher PDF};
+\href{https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/ComplexFermat/DegtyarevShimada.pdf}{author PDF}.
+\bibitem{Hassett1999} B. Hassett,
+\emph{Some rational cubic fourfolds}, J. Algebraic Geom. \textbf{8}
+(1999), 103--114.
+\url{https://www.math.brown.edu/bhassett/papers/rational/rational2ams.pdf}.
+\bibitem{Hassett2000} B. Hassett,
+\emph{Special cubic fourfolds}, Compos. Math. \textbf{120} (2000), 1--23.
+\url{https://www.math.brown.edu/bhassett/papers/cubics/cubic.pdf}.
+\bibitem{HVV} B. Hassett, A. V\'arilly-Alvarado and P. Varilly,
+\emph{Transcendental obstructions to weak approximation on general K3 surfaces},
+Adv. Math. \textbf{228} (2011), 1377--1404; author version, \S4.2.
+\url{https://www.math.brown.edu/bhassett/papers/cubicK3/cubicK3May2011.pdf}.
+\bibitem{IMS} J. N. N. Iyer and S. M\"uller-Stach,
+\emph{Chow--K\"unneth decomposition for some moduli spaces},
+Doc. Math. \textbf{14} (2009), 1--18.
+\url{https://ems.press/content/serial-article-files/26041}.
+\bibitem{LS} J. Laga and A. Shnidman,
+\emph{Ceresa cycles of bielliptic Picard curves},
+J. reine angew. Math. \textbf{821} (2025), 23--51.
+\href{https://doi.org/10.1515/crelle-2024-0102}{doi:10.1515/crelle-2024-0102}.
+\bibitem{YY} S. Yang and X. Yu,
+\emph{On lattice polarizable cubic fourfolds}, arXiv:2103.09132v1 (2021),
+\S6.1 and Appendix A.
+\url{https://arxiv.org/pdf/2103.09132}.
+\bibitem{Zucker} S. Zucker,
+\emph{The Hodge conjecture for cubic fourfolds},
+Compos. Math. \textbf{34} (1977), 199--209.
+\url{https://www.numdam.org/article/CM_1977__34_2_199_0.pdf}.
+\end{thebibliography}
+
+\appendix
+\section{Exact verification and the limit of computation}\label{app:verification}
+
+The accompanying program \texttt{hodge-cycle-detection-verifier.py}
+uses Python's standard library and exact rational arithmetic. It
+checks the $27$ by $27$ Gram matrix, the tensor idempotent, its rank,
+the polynomial identity $EME=9E$, the Chow coefficient relations,
+the two witnesses, the cubic discriminant and its distinct-root
+conditions, and elementary symbolic spectral identities. It writes
+no files and prints a JSON certificate. The accompanying
+\texttt{hodge-cycle-detection-checks.json} is its captured output.
+Run
+\begin{verbatim}
+python3 hodge-cycle-detection-verifier.py
+\end{verbatim}
+No network, installation, or numerical approximation is used.
+
+The geometry is proved in the text: flatness, multiplicities,
+irreducibility, excess-intersection hypotheses, Chow rational
+equivalences, connected covers, and the relative degree calculation
+are not consequences of a matrix check. In particular, a successful
+coefficient identity does not on its own prove a claimed Chow
+relation; Lemma~\ref{lem:marginal} supplies that missing geometry.
+
+For a short independent numerical reproduction, index vectors by
+$\{0,1,2\}^3$, form $M$ from the Hamming distances in
+\eqref{eq:M}, form $E=(I-J/3)^{\otimes3}$, and use
+$H=\mathbf1/9$ in the plane coefficient space. With
+$p=e_{000}$ and $p'=e_{100}$,
+\[
+ \alpha=p+2p'-\mathbf1/9,\qquad
+ \alpha^tM\alpha=8,\qquad
+ p^tM\alpha=0.
+\]
+For the second witness append a basis vector for $R$, with last
+Gram column $v$ from \eqref{eq:v} and self-pairing three. The vector
+$3R+e_{000}+e_{110}+e_{220}-2\mathbf1/9$ then has square twelve
+and is orthogonal to the first $27$ columns.
+
+\end{document}
