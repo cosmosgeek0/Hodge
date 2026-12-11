@@ -12,3 +12,7 @@ The [replay package](fermat-quartic-replay.zip) contains the 20 selected line eq
 ## A worked Fourier–McKay kernel on a generalized Kummer variety
 
 For a principally polarized complex abelian surface and each $N\ge3$, the paper specifies a locally free self-equivalence kernel of rank $N!N^{2N-4}$ and constructs the polarization on the true dual lattice. A three-by-three example exhibits the error caused by substituting a different lattice. The paper credits earlier constructions and all-dimensional Lefschetz results. [PDF](kummer-fourier-mckay-kernel.pdf) · [LaTeX](kummer-fourier-mckay-kernel.tex) · [Arithmetic checks](kummer-kernel-check.py).
+
+## Five exact calculations
+
+[Download the input data, programs, and mathematical guide](hodge-original-input-supplement.zip). These examples include a Fermat sextic fourfold tangent-space calculation, 29 independent relations for a marked binary code, an explicit smooth Pfaffian cubic, a three-plane degeneration, and conditional length-six Kummer localization arithmetic. The guide identifies the supplied equations and the geometric conclusions each calculation supports. The three-plane control includes the multiplicity change under restriction of scalars.
