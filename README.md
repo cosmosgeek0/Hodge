@@ -4,3 +4,7 @@ Research notes on explicit algebraic cycles and the limits of two detection cons
 
 - **Cycle Detection, Monodromy, and a Chow Projector on a Cubic Fourfold.** An explicit pencil has a single reducible fibre. The paper computes the exact image in the Chow group and exhibits classes missed by two proposed detection procedures. [PDF](hodge-cycle-detection.pdf) · [LaTeX](hodge-cycle-detection.tex) · [Exact checks](hodge-cycle-detection-verifier.py) · [Recorded results](hodge-cycle-detection-checks.json).
 - **An explicit Frobenius–Pfaffian orientation cycle on powers of a finite-field K3 surface.** A construction from divisors and the graph of Frobenius yields a nonzero alternating class after a finite extension in odd characteristic. Lifting the cycle to the original characteristic-zero surface remains open. [PDF](k3_frobenius_pfaffian_audit.pdf) · [LaTeX](k3_frobenius_pfaffian_audit.tex).
+
+## Reproducing the Fermat-quartic example
+
+The [replay package](fermat-quartic-replay.zip) contains the 20 selected line equations as CSV, two Python checkers, their recorded outputs, and the geometric assumptions. The selected intersection matrix has determinant −64. Subtracting the twentieth line from each of the other nineteen gives determinant −256 and, with the graph factor in Appendix A, an orientation pairing of 4096. The separate Pfaffian checker tests the arithmetic identities.
