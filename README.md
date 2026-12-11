@@ -16,3 +16,7 @@ For a principally polarized complex abelian surface and each $N\ge3$, the paper 
 ## Five exact calculations
 
 [Download the input data, programs, and mathematical guide](hodge-original-input-supplement.zip). These examples include a Fermat sextic fourfold tangent-space calculation, 29 independent relations for a marked binary code, an explicit smooth Pfaffian cubic, a three-plane degeneration, and conditional length-six Kummer localization arithmetic. The guide identifies the supplied equations and the geometric conclusions each calculation supports. The three-plane control includes the multiplicity change under restriction of scalars.
+
+## Three exact local counterchecks
+
+[Fixed inputs, proofs and standard-library checkers](intersection-and-cup-checks.zip). A Gaussian lattice intersection has quotient ℤ[i]/(3), contradicting annihilation by 1+i for the enlarged orbit. A separate Yoneda composition retains a global H¹ component under every normal-only correction considered. The cup-product calculation gives different cochain representatives and exhibits their difference as a coboundary. The three examples include the later restrictions that determine where each conclusion applies.
