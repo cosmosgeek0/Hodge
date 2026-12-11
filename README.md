@@ -8,3 +8,7 @@ Research notes on explicit algebraic cycles and the limits of two detection cons
 ## Reproducing the Fermat-quartic example
 
 The [replay package](fermat-quartic-replay.zip) contains the 20 selected line equations as CSV, two Python checkers, their recorded outputs, and the geometric assumptions. The selected intersection matrix has determinant −64. Subtracting the twentieth line from each of the other nineteen gives determinant −256 and, with the graph factor in Appendix A, an orientation pairing of 4096. The separate Pfaffian checker tests the arithmetic identities.
+
+## A worked Fourier–McKay kernel on a generalized Kummer variety
+
+For a principally polarized complex abelian surface and each $N\ge3$, the paper specifies a locally free self-equivalence kernel of rank $N!N^{2N-4}$ and constructs the polarization on the true dual lattice. A three-by-three example exhibits the error caused by substituting a different lattice. The paper credits earlier constructions and all-dimensional Lefschetz results. [PDF](kummer-fourier-mckay-kernel.pdf) · [LaTeX](kummer-fourier-mckay-kernel.tex) · [Arithmetic checks](kummer-kernel-check.py).

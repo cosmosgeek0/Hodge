@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xurl,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={An explicit Fourier--McKay kernel on a generalized Kummer variety},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in},pdfsubject={A worked construction, with exact prior-work boundaries and a reproducible lattice check}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[proposition]{Remark}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Inf}{Inf}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\id}{id}
+\newcommand{\Db}{D^{\mathrm b}}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathbb D}
+\newcommand{\FM}{\Phi}
+\newcommand{\Kum}{\operatorname{Kum}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\G}{\mathrm S_N}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\title{An explicit Fourier--McKay kernel\newline on a generalized Kummer variety\vspace{3pt}\\\large A worked construction and its precise prior-work boundary}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a principally polarized complex abelian surface $A$ and every $N\geq3$, we give a specified locally free Fourier--Mukai self-equivalence kernel on $\Kum^{N-1}(A)$, of rank $N!N^{2N-4}$. We construct an ample, genuinely symmetric-group-linearized line bundle on the actual dual of the sum-zero abelian variety, apply Fourier inversion, inflate, and use the transpose McKay kernel. We prove local freeness and slope stability, including the uniform passage from the quotient nef class to an ample class. An explicit $3\times3$ countercheck distinguishes the correct dual lattice from a tempting incorrect replacement. The abelian rank and the inverse unipotent class overlap with Magni; the stability mechanism and odd-$N$ realization have direct predecessors in Foster. All-dimensional Kummer Lefschetz consequences already have public proofs. This is a usable worked specialization of established methods, with no independent priority or minimal-rank claim. It gives no solution of the general rational Hodge conjecture.
+\end{abstract}
+
+\section{The specified example}
+
+All varieties and sheaves are over $\CC$. A Fourier--Mukai kernel $P$ on $Y_1\times Y_2$ acts from the first factor to the second by
+\[
+\FM_P(U)=Rp_{2*}(Lp_1^*U\otimes^{\mathbf L}P).
+\]
+Slope with respect to a nef divisor class $H$ on a smooth projective $e$-fold means
+\[
+\mu_H(V)=\frac{c_1(V)H^{e-1}}{\rk V}.
+\]
+Stability tests subsheaves of positive rank strictly smaller than the rank of $V$.
+
+Fix a principally polarized abelian surface $(A,\lambda)$, an integer $N\geq3$, and put
+\begin{equation}\label{eq:spaces}
+W=\ker\bigl(\Sigma:A^N\longrightarrow A\bigr),\quad
+G=\mathrm S_N,\quad
+X=\Kum^{N-1}(A),\quad d=2N-2.
+\end{equation}
+Here $X$ is the zero fibre of the summation map $A^{[N]}\to A$. The group $G$ permutes the factors of $W$. Its actual dual is
+\begin{equation}\label{eq:true-dual}
+D=W^\vee=\widehat A^N/\diag\widehat A.
+\end{equation}
+The dual action is contragredient; in this quotient presentation it is again induced by permutation of coordinates. Choose a symmetric ample line bundle $\widehat L$ representing the dual principal polarization, together with a rigidification at zero. It is an ample representative, not the Fourier transform of an ample principal line.
+
+For $i<j$ write $d_{ij}:D\to\widehat A$ for $[y]\mapsto y_i-y_j$, and set
+\begin{equation}\label{eq:line}
+M_N=\bigotimes_{1\leq i<j\leq N}d_{ij}^*\widehat L.
+\end{equation}
+Let $\cP$ be the normalized Poincar\'e line on $D\times W$, and define
+\begin{equation}\label{eq:abelian-kernel}
+F_N=Rp_{W*}(p_D^*M_N\otimes\cP),\qquad
+E_N=\delta^*F_N,\qquad \delta(x,y)=x-y.
+\end{equation}
+The bundle $E_N$ will carry a genuine diagonal $G$-linearization. Inflate it to $G\times G$:
+\begin{equation}\label{eq:inflation}
+E'_N=\Inf_{\Delta G}^{G\times G}E_N,
+\qquad E'_N\cong\bigoplus_{g\in G}(1,g)^*E_N
+\end{equation}
+as an ordinary bundle.
+
+Use the universal $G$-cluster diagram and the quotient resolution
+\begin{equation}\label{eq:cluster}
+X\xleftarrow{\ q\ } Z\xrightarrow{\ p\ }W,
+\qquad f:X\longrightarrow Q=W/G.
+\end{equation}
+In particular, $q$ is finite flat of degree $N!$. The centered McKay equivalence is
+\begin{equation}\label{eq:phi}
+\Phi=Rp_*Lq^*:\Db(X)\xrightarrow{\sim}\Db_G(W).
+\end{equation}
+The structure sheaf of the universal cluster is the kernel intended in this formula. Define the following ordinary sheaf, without an omitted derived shift:
+\begin{equation}\label{eq:main-kernel}
+\boxed{\displaystyle
+\cC_N=\left((q\times q)_*(p\times p)^*E'_N\right)^{G\times G}.}
+\end{equation}
+
+\begin{proposition}[Explicit self-kernel]\label{prop:main}
+For every principally polarized complex abelian surface $A$ and every $N\geq3$, the sheaf \eqref{eq:main-kernel} is locally free, its Fourier--Mukai functor is an autoequivalence of $\Db(X)$, and
+\begin{equation}\label{eq:rank}
+\rk\cC_N=N!N^{2N-4}.
+\end{equation}
+For any ample Cartier class $H_Q$ on $Q\times Q$, it is slope-stable for
+\[
+H_0=(f\times f)^*H_Q.
+\]
+For each fixed ample real divisor class $\Theta$ on $X\times X$, it is slope-stable for $H_0+\varepsilon\Theta$ for all sufficiently small $\varepsilon>0$.
+\end{proposition}
+
+The purpose is to specify a kernel on a chosen natural Kummer variety, including even $N$, using just $(A,\lambda,\widehat L,N)$. This is a worked deduction from Fourier and McKay theory, not a claim that the rank or its broad consequences are new. Section~\ref{sec:prior} gives the exact overlap.
+
+\subsection*{Established inputs and their scope}
+
+We use Fourier inversion for abelian varieties, the index-zero property of an ample line bundle, and the fact that a simple semihomogeneous bundle is stable for every ample polarization. The last statement is Mukai's theorem \cite[\S6]{Mukai78}, also stated in \cite[Proposition~3.5]{Foster}.
+The centered equivalence \eqref{eq:phi} is the Haiman--Bridgeland--King--Reid construction, explicitly stated for these $X,W$ in \cite[Theorem~4.8]{Foster}. Equivariant inflation preserves a Fourier--Mukai equivalence by \cite[Lemma~5(2),(5)]{Ploog}. These are the geometric inputs; the numerical checker does not replace them.
+
+For clarity about the centered construction, Haiman's universal family on $A^{[N]}$ is finite flat of degree $N!$. After base change of the summation diagram by the \emph{\'etale} map $[N]:A\to A$, translation identifies that diagram with the centered diagram times $A$. This identifies the centered cluster and preserves finite flatness. It avoids asserting that reduction commutes with an arbitrary closed-fibre base change. A partition stratum with $\ell$ distinct supports has centered dimension $2\ell-2$ and Hilbert--Chow fibre dimension $N-\ell$; consequently the centered resolution is semismall. The action on the canonical line of $W$ has character $(\det\operatorname{Std}_N)^2=1$, and the nonfree locus has codimension at least two. These are the corresponding McKay hypotheses.
+
+\section{The true dual, linearization and rank}
+
+\begin{lemma}\label{lem:line}
+The line $M_N$ is ample and has a genuine $G$-linearization. In coordinates $z_i=y_i-y_N$, $1\leq i<N$, its polarization matrix relative to the product dual principal polarization is
+\begin{equation}\label{eq:matrix}
+B_N=NI_{N-1}-J_{N-1},\qquad
+B_N^{-1}=\frac{I_{N-1}+J_{N-1}}N,
+\end{equation}
+where every entry of $J_{N-1}$ is one. In particular,
+\begin{equation}\label{eq:chi}
+\det B_N=N^{N-2},\qquad \chi(M_N)=N^{2N-4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Dualizing $0\to W\to A^N\xrightarrow{\Sigma}A\to0$ proves \eqref{eq:true-dual}. The map $[y]\mapsto(y_i-y_N)_{i<N}$ identifies its underlying abelian variety with $\widehat A^{N-1}$. The factors $d_{iN}^*\widehat L$ already give a product ample line; the other factors are nef. Thus their tensor product is ample. Equivalently, the map given by all root differences is a closed embedding into a product, and $M_N$ is the restriction of a product ample line.
+
+The symmetric isomorphism $[-1]^*\widehat L\simeq\widehat L$ can be chosen to preserve the rigidification. Its square is then the identity: the square is a scalar automorphism, and its value at zero is one. A permutation sends a root difference to another root difference, possibly with reversed sign. Permute the tensor factors and use this normalized symmetry for a reversed root. This produces isomorphisms $g^*M_N\simeq M_N$ preserving the induced rigidification. A possible discrepancy in the group law is an automorphism of $M_N$, hence a constant because $D$ is connected and projective. Its value at zero is one. The cocycle is therefore exact, for every $N$. Invariance has not been substituted for linearizability.
+
+Let $m=N-1$, let $e_1,\ldots,e_m$ be the coordinate row vectors, and set $e_N=0$. The polarization matrix is the sum
+\[
+\sum_{i<j}(e_i-e_j)^t(e_i-e_j)=NI_m-J_m.
+\]
+The vector of all ones has eigenvalue $1$, and its orthogonal complement has eigenvalue $N$. This proves the determinant and inverse formulas. On a product of abelian surfaces, the polarization homomorphism with matrix $B_N$ has degree $(\det B_N)^4$. Riemann--Roch gives $\chi(M_N)^2=\deg\phi_{M_N}$, with $\chi(M_N)>0$ by ampleness, and proves \eqref{eq:chi}.
+\end{proof}
+
+\begin{remark}[The two integral lattices]
+The sum-zero lattice $\Gamma_N=\ker(\ZZ^N\to\ZZ)$ and its dual $\Gamma_N^\vee=\ZZ^N/\ZZ(1,\ldots,1)$ have different integral permutation actions. An abstract isomorphism $W^\vee\simeq\widehat A^{N-1}$ does not permit replacement of $W^\vee$ by $\ker(\widehat A^N\to\widehat A)$ with its sum-zero action. Section~\ref{sec:check} gives an explicit failed invariance test for that replacement.
+\end{remark}
+
+\section{From Fourier inversion to the literal bundle kernel}
+
+\subsection{The abelian kernel and its shift}
+
+Ampleness gives $H^i(D,M_N\otimes\alpha)=0$ for $i>0$ and every $\alpha\in\Pic^0(D)$. Base change therefore makes $F_N$ a bundle of rank $\chi(M_N)$. Fourier equivalence gives
+\[
+\End(F_N)=\End(M_N)=\CC.
+\]
+The polarization homomorphism $\phi_{M_N}:D\to W$ is surjective. A translation of $F_N$ corresponds under Fourier transform to twisting $M_N$ by a degree-zero line; such a twist is a translate of $M_N$. Translating $M_N$ corresponds in turn to twisting $F_N$ by a degree-zero line. This proves semihomogeneity of $F_N$.
+
+Pullback under a homomorphism preserves semihomogeneity. Moreover $\delta_*\cO_{W\times W}=\cO_W$, since $\delta$ has connected fibres. Projection formula gives
+\[
+H^0(W\times W,\End E_N)=H^0(W,\End F_N)=\CC.
+\]
+Thus $E_N$ is simple semihomogeneous.
+
+To fix the sign, denote by $\FM_W:\Db(W)\to\Db(D)$ the transform with the normalized Poincar\'e line. Fourier inversion gives
+\begin{equation}\label{eq:fourier-conjugate}
+\FM_W^{-1}\circ(-\otimes M_N)\circ\FM_W
+\simeq \FM_{E_N[d]}.
+\end{equation}
+Indeed the convolution integrand, with input $x\in W$, output $y\in W$ and intermediate point $z\in D$, is
+\[
+M_N(z)\otimes\cP(x,z)\otimes\cP(-y,z)
+=M_N(z)\otimes\cP(x-y,z).
+\]
+The inverse transform contributes $[d]$. Hence $E_N$, unshifted, is also an equivalence kernel, and
+\begin{equation}\label{eq:unit-check}
+\FM_{E_N}(\cO_W)\simeq\cO_W[-d].
+\end{equation}
+Here the rigidification supplies the scalar identification at zero.
+
+The normalized Poincar\'e bundle is equivariant for simultaneous contragredient actions. Lemma~\ref{lem:line} therefore gives a genuine diagonal linearization on $E_N$. Ploog's inflation lemma gives an autoequivalence $T^G$ of $\Db_G(W)$ with equivariant kernel $E'_N$. Source invariants are part of this transform: inflation multiplies the ordinary bundle rank by $|G|$, not the functor by $|G|$. There is no need to suppress a canonical character in an equivariant Fourier-inversion formula; the underlying equivalence and the actual linearized kernel suffice for inflation.
+
+\subsection{The transpose McKay functor}
+
+Set
+\begin{equation}\label{eq:transpose}
+\Psi=(Rq_*Lp^*)^G:\Db_G(W)\longrightarrow\Db(X).
+\end{equation}
+This is an equivalence. The general reason, also used in \cite[Proposition~2.9]{Krug}, is the identity
+\begin{equation}\label{eq:duality}
+\Psi\simeq\cD_X\Phi^{-1}\cD_{[W/G]},\qquad
+\cD_Y(-)=R\mathcal Hom(-,\omega_Y[\dim Y]).
+\end{equation}
+Here the canonical line on the quotient stack keeps its equivariant structure. To verify the identity, a perfect equivalence kernel $P$ from $X$ to $Y$ has inverse kernel $P^\vee\otimes p_X^*\omega_X[d]$ in the reverse direction. Applying the two normalized dualities, using relative duality for the projection, cancels this dualizing factor and leaves the original kernel $P$ with factors transposed. Apply this calculation to $P=\cO_Z$.
+
+It is not necessary, and generally is false, that $\Psi=\Phi^{-1}$. The actual composite is
+\begin{equation}\label{eq:functor}
+\FM_{\cC_N}=\Psi\circ T^G\circ\Phi.
+\end{equation}
+Convolve its three kernels on $X\times W\times W\times X$. The two cluster factors occupy disjoint pairs of variables, so their derived tensor product is $\cO_{Z\times Z}$. The middle kernel $E'_N$ is locally free. Its pullback creates no higher Tor. The last projection is $q\times q$, which is finite, and taking $G\times G$-invariants is exact in characteristic zero. This gives exactly \eqref{eq:main-kernel}, without a final shift. All three functors in \eqref{eq:functor} are equivalences.
+
+\subsection{Local freeness on the boundary and the rank}
+
+If $S$ is a finite locally free algebra over a ring $R$, a finite projective $S$-module is finite projective as an $R$-module: it is a direct summand of some $S^k$. Consequently finite flat pushforward of a vector bundle is a vector bundle. Apply this to $q\times q$ and $(p\times p)^*E'_N$.
+
+The averaging operator $|G|^{-2}\sum_{(g,h)\in G^2}(g,h)$ is an $\cO_{X\times X}$-linear idempotent. Its image is $\cC_N$, so $\cC_N$ is locally free even over nonreduced clusters. On the free-orbit locus, ordinary finite \emph{\'etale} descent identifies its pullback with $E'_N$. Hence
+\[
+\rk\cC_N=\rk E'_N=|G|\chi(M_N)=N!N^{2N-4}.
+\]
+Since $X\times X$ is connected, this rank holds everywhere. No claim about a weighted regular representation on an arbitrary punctual cluster is needed.
+
+\section{Stability, including the uniform ample perturbation}\label{sec:stability}
+
+Write $\pi:W\to Q$ for the quotient map and put
+\[
+H=(\pi\times\pi)^*H_Q,\qquad H_0=(f\times f)^*H_Q,\qquad e=2d.
+\]
+The class $H$ is ample and $G\times G$-invariant; $H_0$ is big and nef. The following argument spells out the stable-summand and descent mechanism used in \cite[Proposition~7.3 and Lemmas~7.4--7.6]{Foster}.
+
+\subsection{Strict inequality for equivariant subsheaves upstairs}
+
+Let $E_g=(1,g)^*E_N$. Every $E_g$ is simple semihomogeneous and therefore $H$-stable. If $E_g\simeq E_h$, the corresponding functors differ by the automorphism pullbacks $g^*,h^*$. Cancellation of the equivalence $\FM_{E_N}$ gives $g^*\simeq h^*$. Apply this to all skyscraper sheaves to obtain $g=h$. Thus the summands are pairwise nonisomorphic. The $G\times G$-action permutes them transitively, and invariance of $H$ gives the same slope $\mu$ to each. Their direct sum $E'_N$ is $H$-polystable.
+
+Suppose a saturated equivariant subsheaf $S\subset E'_N$, of proper positive rank, has slope $\mu$. Among equal-slope nonzero subsheaves of $S$, take one of minimal rank, denoted $T$. It is stable: a subsheaf of larger slope is excluded by semistability of $E'_N$, and one of equal slope and smaller rank contradicts minimality. Saturate $T$ in $E'_N$. Semistability prevents the slope from increasing; the added quotient is therefore supported in codimension at least two. This preserves stability. Since $S$ is saturated, the saturation is still contained in $S$. A saturated subsheaf of a vector bundle on a smooth variety is reflexive.
+
+Some projection $T\to E_g$ is nonzero. Stability at equal slope implies equal ranks and an isomorphism outside codimension two. Reflexivity extends it to an isomorphism everywhere. Maps to the other summands vanish, as the $E_g$ are nonisomorphic stable bundles of the same slope. Thus $T$ is the literal summand $E_g$. Equivariance of $S$ and transitivity force every summand into $S$, a contradiction. We have proved
+\begin{equation}\label{eq:upstairs-stable}
+\mu_H(S)<\mu_H(E'_N)
+\end{equation}
+for every proper positive-rank equivariant subsheaf.
+
+The saturation is essential. The inclusion $I_V\otimes E_g\subset E_g$, for a nonempty subscheme $V$ of codimension at least two, has the same slope and need not be an isomorphism. Stability alone cannot erase that quotient.
+
+\subsection{The exact degree factor downstairs}
+
+Let $S\subset\cC_N$ be saturated of proper positive rank. On the free-orbit locus, pull it back along the $G^2$-torsor and extend by saturation inside $E'_N$ to obtain $\widetilde S$. It is equivariant. The nonfree locus in $W\times W$ has codimension at least two, and the image of the exceptional locus in $Q\times Q$ has codimension at least two. A sufficiently general complete-intersection curve for a multiple of $H_Q$ avoids those loci and the images of the singular loci of the sheaves. On that curve the comparison is finite \emph{\'etale} of degree $|G|^2$. Taking determinant degrees, then dividing by the power of the multiple used for the curve, gives
+\begin{equation}\label{eq:degree-factor}
+c_1(\widetilde S)H^{e-1}=|G|^2c_1(S)H_0^{e-1}.
+\end{equation}
+The same equality holds for $E'_N$ and $\cC_N$. This also explains why exceptional divisors have zero $H_0^{e-1}$-degree. Ranks do not change under the pullback, so \eqref{eq:upstairs-stable} and \eqref{eq:degree-factor} prove $H_0$-stability of $\cC_N$.
+
+\subsection{A bound uniform in all subsheaves}
+
+Put $R=\rk\cC_N$. Since $H_0$ is Cartier, every proper positive-rank subsheaf $S$ of rank $s<R$ satisfies
+\begin{equation}\label{eq:gap}
+\mu_{H_0}(\cC_N)-\mu_{H_0}(S)\geq\eta,
+\qquad \eta=\frac1{R(R-1)}.
+\end{equation}
+Indeed the positive difference has denominator dividing $Rs$. Choose an ample Cartier divisor $A_0$, and integers $k,t$ such that
+\[
+\cC_N\hookrightarrow\cO(kA_0)^{\oplus t}.
+\]
+Taking a nonzero determinant component shows that $skA_0-c_1(S)$ is effective. For the fixed ample real class $\Theta$, define
+\[
+\beta_\varepsilon=\frac{(H_0+\varepsilon\Theta)^{e-1}-H_0^{e-1}}{\varepsilon},
+\quad 0<\varepsilon\leq1.
+\]
+The polynomial extends continuously to $\varepsilon=0$, and is a nonnegative sum of mixed products of nef divisors. Therefore
+\[
+\frac{c_1(S)\beta_\varepsilon}{s}\leq kA_0\beta_\varepsilon.
+\]
+There is a finite $T\geq0$, independent of $S$ and $\varepsilon\in[0,1]$, bounding
+\[
+\left(kA_0-\frac{c_1(\cC_N)}R\right)\beta_\varepsilon.
+\]
+It follows that
+\[
+\mu_{H_0+\varepsilon\Theta}(S)-\mu_{H_0+\varepsilon\Theta}(\cC_N)
+\leq-\eta+\varepsilon T<0
+\]
+whenever $0<\varepsilon<\min(1,\eta/(T+1))$. This proves the last assertion of Proposition~\ref{prop:main}. The argument uses the integral starting class; it does not assert a uniform denominator gap for an arbitrary irrational nef class.
+
+\section{A concrete failed replacement and exact usable inputs}\label{sec:check}
+
+Take $N=4$ and use quotient coordinates $(y_1-y_4,y_2-y_4,y_3-y_4)$. The transposition $(14)$ acts by
+\[
+T=\begin{pmatrix}-1&0&0\\-1&1&0\\-1&0&1\end{pmatrix}.
+\]
+The correct polarization and a tempting incorrect one are
+\[
+B=4I_3-J_3=\begin{pmatrix}3&-1&-1\\-1&3&-1\\-1&-1&3\end{pmatrix},
+\qquad C=I_3+J_3.
+\]
+Direct multiplication gives
+\begin{equation}\label{eq:wrong-lattice}
+T^tBT=B,\qquad
+T^tCT=\begin{pmatrix}12&-4&-4\\-4&2&1\\-4&1&2\end{pmatrix}\ne C.
+\end{equation}
+The second matrix $C$ is the Gram matrix suggested by embedding a sum-zero tuple with last coordinate $-\sum_{i<4}x_i$. Using it with the quotient action is the first false step. It is not an invariant polarization for that action. It would incorrectly produce $\det C=4$, $\chi=16$ and Kummer rank $384$, instead of $\det B=16$, $\chi=256$ and rank $6144$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & $\dim X$ & $\chi(M_N)$ & $\rk\cC_N$\\
+\midrule
+3 & 4 & 9 & 54\\
+4 & 6 & 256 & 6\,144\\
+5 & 8 & 15\,625 & 1\,875\,000\\
+6 & 10 & 1\,679\,616 & 1\,209\,323\,520\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The accompanying standard-library Python program \texttt{kummer-kernel-check.py} requires no packages and runs as
+\begin{verbatim}
+python3 kummer-kernel-check.py
+\end{verbatim}
+It checks, using integers and exact fractions, the root-sum Gram matrix, its determinant and inverse, all adjacent-transposition invariances and Coxeter relations for $3\leq N\leq10$, the two inverse symplectic shears, their opposite normalized slope matrices, and \eqref{eq:wrong-lattice}. It prints the ranks and the failed matrix test. These finite checks reproduce the arithmetic; Lemma~\ref{lem:line} proves the formulas for every $N$.
+
+For a concrete geometric input one may take $A=E\times E$ with its product principal polarization for any complex elliptic curve $E$. Choose the exterior product of the symmetric degree-one origin lines as $\widehat L$. Equations \eqref{eq:line}--\eqref{eq:main-kernel} then specify the example without a moduli-surface search or an unknown cycle representative. The same formulas apply to a simple principally polarized surface. No hypothesis $\End(A)=\ZZ$ is imposed here.
+
+The resulting $\cC_N$ is an actual algebraic bundle. Its Chern classes and Chern character belong to $\CH^*(X\times X)_\QQ$ before passage to cohomology. The calculation does not say that these classes span all Hodge classes on arbitrary varieties, nor does it assert a Chow projector onto any prescribed primitive class.
+
+\section{Comparison with the primary sources}\label{sec:prior}
+
+\subsection{Magni: the rank and the sign are already constrained}
+
+Write $b=\phi_{M_N}:D\to W$, an isogeny. Its lattice component is $B_N$. Under the principal-polarization identification, Magni's \S7.9 with $n_3=0,n_4=1$ gives the unipotent element
+\[
+f_+=\begin{pmatrix}1&b\\0&1\end{pmatrix}.
+\]
+His Proposition~7.18 already computes the corresponding abelian rank $N^{2N-4}$ \cite{Magni}. His displayed slope rule in \S7.1 is
+\[
+g_f=\begin{pmatrix}f_2^{-1}f_1&-f_2^{-1}\\-(f_2^{-1})^\vee&f_4f_2^{-1}\end{pmatrix}.
+\]
+Our normalization instead has
+\begin{equation}\label{eq:slope-sign}
+\frac{c_1(F_N)}{\rk F_N}=-b^{-1},\qquad
+\frac{c_1(E_N)}{\rk E_N}=-\delta^*(b^{-1}),
+\end{equation}
+under the identification of $\NS_\QQ$ with rational symmetric homomorphisms. Thus its element, in those conventions, is
+\[
+f_-=\begin{pmatrix}1&-b\\0&1\end{pmatrix}=f_+^{-1}.
+\]
+To check the negative sign directly, the theorem of the square for the rigidified $M_N$ gives
+\[
+(1\times b)^*\cP\simeq m_D^*M_N\otimes p_1^*M_N^{-1}\otimes p_2^*M_N^{-1},
+\]
+where $m_D$ is addition on $D$. In the definition of $F_N$, change variables by $(z,t)\mapsto(z+t,t)$. Base change then gives
+\[
+b^*F_N\simeq H^0(D,M_N)\otimes M_N^{-1}.
+\]
+Taking first Chern classes proves \eqref{eq:slope-sign}.
+This is the inverse unipotent element with the same printed rank, not a literal identification of the two kernels. Pointwise duality exchanges the slopes; inverse Fourier--Mukai kernels additionally involve transposition and shift. Magni's general linearized lift in Theorem~7.27 assumes $N\geq5$ odd; the $N=3$ case is handled separately in that framework. The explicit rigidified construction in Lemma~\ref{lem:line} has no such parity requirement.
+
+\subsection{Foster and Yang: exactly what is already supplied}
+
+Foster's equation~(49), Lemma~4.19 and Proposition~7.3 realize the rank multiplication by $N!$, local freeness and stability for his odd-$N$ family \cite{Foster}. The present proof is a direct specialization of that Fourier--McKay framework with a specified linearized self-kernel.
+
+Yang's Lemma~2.8 and Proposition~2.11 require the surface upper-right block $g_2$ to satisfy
+\[
+(g_2)_*\!\left(\tfrac1N H^1(\widehat A,\ZZ)\right)\subseteq NH^1(A,\ZZ)
+\]
+\cite{Yang}. Indeed, on the rational sum-zero representation, put $P_0=I_N-J_N/N$. The root-difference formula gives $b=NP_0\lambda^{-1}$, so $-b$ is induced there by the surface block $-N\lambda^{-1}$. This block fails the displayed $N^2$ divisibility condition. Replacing $M_N$ by $M_N^N$ gives $-N^2\lambda^{-1}$ and meets it. Those precise results therefore do not directly supply the unpowered example for every $N$.
+
+\subsection{The Lefschetz and Hodge consequences are already public}
+
+Foster's Theorem~9.2 concerns projective deformation-equivalent irreducible holomorphic symplectic manifolds of dimension $2n$, with odd $b_2$ if $n$ is even. A locally free equivalence kernel stable for some K\"ahler class suffices for the Lefschetz standard conjecture on their projective deformations \cite{Foster}. Our self-pair meets these hypotheses: $n=N-1$, $b_2(X)=7$, and $H_0+\varepsilon\Theta$ is ample. No prescribed rank or determinant is required.
+
+This implication is not new. Donovan--Wang--Zhang, Proposition~4.2, equation~(4) and Lemmas~5.3--5.4, supply suitable Kummer kernels in every dimension \cite{DWZ}. Wen--Wen explicitly deduce the all-dimensional Lefschetz result in Proposition~4.3 \cite{WW}.
+
+For the requested October version, Floccari--Fu's Theorem~1.4 assumes even $n\geq2$ and the Lefschetz standard conjecture, and then obtains the motivic statement and Hodge conjecture for all powers \cite{FFeven}. Its Remark~1.5 discusses an earlier Foster input; it does not add a condition to Foster v2. The December sources also cover odd $n$: Wen--Wen's Theorem~1.3 \cite{WW} and Floccari--Fu's Theorem~1.3 \cite{FFodd} include the formerly outstanding ten-dimensional deformation case and its powers. The latter paper also gives a conceptual even-length incidence intersection in Lemma~3.2 and Corollary~3.3. These are public preprint claims, cited in the versions listed below.
+
+\subsection*{Claim boundary}
+
+The usable output is the specified bundle \eqref{eq:main-kernel}, its proof for every principally polarized $A$ and every $N\geq3$, and the exact lattice/sign checks. The rank is already known at the abelian level; the stability machinery and broad existence consequences are established in the cited literature. No independent publication-level priority or minimality is established here. The even-$N$ explicit self-kernel is not literally the conclusion of Magni's parity-restricted lift or Yang's displayed divisibility criterion, but that distinction alone is not a novelty theorem. This note makes no new Hodge-conjecture claim and requires no inference from an unavailable manuscript.
+
+\subsection*{AI assistance}
+
+Prepared with assistance from OpenAI ChatGPT for mathematical derivations, comparison of primary sources, LaTeX preparation and exact computational checks. Multiple AI review passes were used; they are not external peer review. Identification for this document is limited to the two email addresses in the byline.
+
+\begin{thebibliography}{99}
+
+\bibitem{Mukai78}
+S. Mukai, \emph{Semi-homogeneous vector bundles on an abelian variety}, J. Math. Kyoto Univ. \textbf{18} (1978), no.~2, 239--272. See \S6; the stability statement used here is also restated in \cite[Proposition~3.5]{Foster}.
+
+\bibitem{Ploog}
+D. Ploog, \emph{Equivariant autoequivalences for finite group actions}, arXiv:math/0508625v1, 30 August 2005. Lemma~5(2),(5).\newline
+\url{https://arxiv.org/abs/math/0508625v1}
+
+\bibitem{Krug}
+A. Krug, \emph{Remarks on the derived McKay correspondence for Hilbert schemes of points and tautological bundles}, arXiv:1612.04348v2, 9 January 2017. Proposition~2.9.\newline
+\url{https://arxiv.org/abs/1612.04348v2}
+
+\bibitem{Magni}
+P. Magni, \emph{Derived equivalences of generalized Kummer varieties}, arXiv:2208.11183v2, 24 February 2026. \S\S7.1, 7.9; Proposition~7.18; Theorem~7.27.\newline
+\url{https://arxiv.org/abs/2208.11183v2}
+
+\bibitem{Yang}
+Y. Yang, \emph{Lifting derived equivalences of abelian surfaces to generalized Kummer varieties}, arXiv:2507.11358v3, 4 March 2026. Lemma~2.8 and Proposition~2.11.\newline
+\url{https://arxiv.org/html/2507.11358v3}
+
+\bibitem{Foster}
+J. Foster, \emph{The Lefschetz standard conjectures for $4d$-dimensional Kummer-type hyper-K\"ahler varieties}, arXiv:2512.04114v2, 27 October 2026. Propositions~3.5 and 7.3; Theorem~4.8; Lemma~4.19; equation~(49); Theorem~9.2.\newline
+\url{https://arxiv.org/html/2512.04114v2}
+
+\bibitem{DWZ}
+W. Donovan, C. Wang and N. Zhang, \emph{The D-equivalence conjecture for hyperk\"ahler varieties of generalized Kummer type}, arXiv:2611.04118v1, 3 November 2026. Proposition~4.2, equation~(4), Lemmas~5.3--5.4.\newline
+\url{https://arxiv.org/html/2611.04118v1}
+
+\bibitem{FFeven}
+S. Floccari and L. Fu, \emph{On the Hodge conjecture for hyper-K\"ahler varieties of generalized Kummer type of dimension divisible by four}, arXiv:2610.31740v1, 22 October 2026. Theorem~1.4 and Remark~1.5.\newline
+\url{https://arxiv.org/pdf/2610.31740v1}
+
+\bibitem{WW}
+X. Wen and Y. Wen, \emph{On the Hodge conjecture for hyper-K\"ahler varieties of $\mathrm{Kum}^n$-type of $n$ odd case}, arXiv:2612.01140v1, 1 December 2026. Theorem~1.3 and Proposition~4.3. This reference deliberately pins the inspected v1; v2 has a revised title.\newline
+\url{https://arxiv.org/pdf/2612.01140v1}
+
+\bibitem{FFodd}
+S. Floccari and L. Fu, \emph{On the Hodge conjecture for hyper-K\"ahler varieties of generalized Kummer type of dimension not divisible by $4$}, arXiv:2612.14964v1, 9 December 2026. Theorem~1.3, Lemma~3.2 and Corollary~3.3.\newline
+\url{https://arxiv.org/pdf/2612.14964v1}
+
+\end{thebibliography}
+\end{document}
