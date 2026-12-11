@@ -1,5 +1,15 @@
 # Hodge
 
+**Two hypersurface certificates.** The paper gives the Fermat sextic projection witness and a smooth Pfaffian cubic in explicit coordinates. [Read the PDF](hypersurface-certificates.pdf) · [LaTeX](hypersurface-certificates.tex).
+
+**Gluing and Yoneda obstructions.** The paper describes a local determinantal smoothing, the effect of restriction of scalars on the central class, and the surviving global component in a composition. [Read the PDF](gluing-and-yoneda-obstructions.pdf) · [LaTeX](gluing-and-yoneda-obstructions.tex).
+
+**Marked codes and Gaussian lattice intersections.** Exact relation and quotient computations show which symmetry-based inferences are valid. [Read the PDF](marked-codes-and-gaussian-intersections.pdf) · [LaTeX](marked-codes-and-gaussian-intersections.tex).
+
+**A translated cup-product correction.** Two cochain representatives differ by an explicit nonzero term whose coboundary interpretation is given. [Read the PDF](translated-cup-correction.pdf) · [LaTeX](translated-cup-correction.tex).
+
+**Length-six localization arithmetic.** The ten balanced partitions give two exact rational-function identities. Their geometric interpretation requires the stated additional inputs. [Read the PDF](length-six-localization.pdf) · [LaTeX](length-six-localization.tex).
+
 Research notes on explicit algebraic cycles and the limits of two detection constructions. The results have been checked within the research project. Historical priority has not been established.
 
 - **Cycle Detection, Monodromy, and a Chow Projector on a Cubic Fourfold.** An explicit pencil has a single reducible fibre. The paper computes the exact image in the Chow group and exhibits classes missed by two proposed detection procedures. [PDF](hodge-cycle-detection.pdf) · [LaTeX](hodge-cycle-detection.tex) · [Exact checks](hodge-cycle-detection-verifier.py) · [Recorded results](hodge-cycle-detection-checks.json).

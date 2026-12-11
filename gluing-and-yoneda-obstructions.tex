@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,xurl}
+\usepackage[margin=24mm]{geometry}
+\usepackage{titling}
+\setlength{\droptitle}{-1.8em}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}
+\newcommand{\CH}{\operatorname{CH}}\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Pf}{\operatorname{Pf}}\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\ch}{\operatorname{ch}}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\im}{im}\DeclareMathOperator{\wt}{wt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\title{Local smoothing, global gluing, and the failure of Yoneda superposition on elliptic products}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A three-plane junction has an explicit flat determinantal smoothing but its local matrix entries cannot be inserted into a specified global split resolution on an elliptic product. Restriction of scalars makes its odd-parameter family invariant only by changing the central sheaf. A second, independent example uses the actual tensor-product Yoneda algebra of six coordinate surfaces on $E^4$. Two complete quadratic solutions individually satisfy their prescribed curvature equations; the sum has a nonzero global $H^1$ component unchanged by all normal-self corrections. These examples isolate the difference between local compatibility, global lifting and coupling of fixed objects.
+\end{abstract}
+
+\section{A three-component local family}
+Write $k=\Q$ or $\C$. In $k[a,b,c,d]$, the union of the three coordinate planes with ideals $(a,b),(a,c),(b,d)$ has ideal $I=(ab,ad,bc)$. This is a height-two ideal with three minimal generators. The fourth plane $(c,d)=0$ would change the intersection ideal to $(ad,bc)$; it is not a harmless extra branch.
+
+\begin{proposition}\label{prop:flat}
+The non-lci three-plane junction has a flat family over the affine $t$-line,
+\[
+ I_t=(g_1,g_2,g_3)=(ab-t^2,ad-ct,bc-dt).
+\]
+Its fibers for $t\ne0$ are smooth and isomorphic to $\mathbb G_m\times\mathbb A^1$. The family is invariant under simultaneous negation of the four coordinates and $t$, but not under coordinate negation with $t$ fixed.
+\end{proposition}
+\begin{proof}
+The generators are the signed maximal minors of
+\[
+ \begin{pmatrix}-d&-c\\ b&t\\t&a\end{pmatrix}.
+\]
+The two column syzygies are $-dg_1+bg_2+tg_3=0$ and $-cg_1+tg_2+ag_3=0$. Take a relative monomial order over $k[t]$ with total degree in $a,b,c,d$ first. The three leading monomials are $ab,ad,bc$ with coefficient one. The three S-polynomials reduce by the identities
+\[
+ dg_1-bg_2=tg_3,\quad cg_1-ag_3=tg_2,\quad
+ bcg_2-adg_3=t(dg_2-cg_3).
+\]
+Thus the normal monomials give a free $k[t]$-module, proving flatness. At $t\ne0$, $a$ is invertible, $b=t^2/a$ and $d=ct/a$. These determine the smooth fiber with coordinates $(a,c)$ and $a\ne0$. All three equations are preserved by negating all five coordinates. At $t=1$ the point $(1,1,1,1)$ lies on the fiber, while $g_2(-1,-1,-1,-1;1)=2$. This is the required failure of fixed-parameter inversion.
+\end{proof}
+\paragraph{Correct restriction of scalars.} For the structure module $M$ of this flat family, restrict scalars via $u=t^2$. Since $k[t]$ is free of rank two over $k[u]$, this yields an invariant flat coherent family over the $u$-line, with the involution acting simultaneously on the original ambient coordinates and $t$. The central fiber is \emph{not} the original structure sheaf. Flatness over $k[t]$ gives
+\[
+ 0\longrightarrow M/tM\xrightarrow{\cdot t} M/t^2M
+ \longrightarrow M/tM\longrightarrow0.
+\]
+The two graded pieces carry opposite inversion signs. This doubles the central cycle class; the extension is not asserted to split. After splitting the two roots of $u$ away from zero the fiber is the direct sum of the two smooth-fiber sheaves. It is a changed sheaf presentation, not descent of one selected smoothing as the original structure sheaf. The later round R29.4 and the corrected replay explicitly retain this distinction. No assertion about every possible invariant deformation follows from the negative test in Proposition~\ref{prop:flat}.
+
+\section{A fixed global resolution cannot realize these local entries}
+Let $X=E^4$ for a complex elliptic curve $E$, and let $A,B,C,D$ now denote the divisor classes from the four origin divisors, in coordinate order $a,b,c,d$. Write $Z$ for the union of their intersections $AB,AC,BD$. The Hilbert--Burch resolution, with the central matrix as above, has the form
+\[
+ 0\to\begin{matrix}\OO(-A-B-D)\\\oplus\OO(-A-B-C)\end{matrix}
+ \longrightarrow
+ \begin{matrix}\OO(-A-B)\\\oplus\OO(-A-D)\\\oplus\OO(-B-C)\end{matrix}
+ \longrightarrow I_Z\to0.
+\]
+Here, divisor notation inside $\OO(\cdot)$ refers to the actual coordinate divisors. This is the local minors resolution on every product chart, and glues with the indicated line bundles; outside their common loci the sequence is exact by the same minors relations. The positive-degree normal-crossing sections are nonzerodivisors on the relevant coordinate factors. In particular the monomial resolution of the central ideal gives this global resolution without any assumed smoothing.
+
+\begin{proposition}
+The two missing entries of the split map have line bundles $\OO(B+C-D)$ and $\OO(A+D-C)$. Neither has a nonzero global section. Consequently the explicit local deformation cannot be inserted into those slots of this fixed split resolution, even though its local fibers are smooth.
+\end{proposition}
+\begin{proof}
+Subtract the source divisor twist from the target twist for each zero slot: row two, column two gives $B+C-D$, and row three, column one gives $A+D-C$. Each line has degree minus one along the respective negative elliptic factor. Restriction to general translates of that factor shows that a section must vanish everywhere. This also proves the same exclusion after a flat twist or finite \'etale isogeny of the product, by restriction along the corresponding elliptic preimages. A simultaneous twist of source and target leaves the Hom lines unchanged. It does not prove that arbitrary changes of the source and target bundles fail.
+\end{proof}
+The exact Chern character is particularly simple. The resolution gives
+\begin{multline*}
+ \ch(\OO_Z)=1-e^{-A-B}-e^{-A-D}-e^{-B-C}\\+e^{-A-B-D}+e^{-A-B-C}.
+\end{multline*}
+The coordinate divisor squares vanish in $\CH^*(X)$, being pullbacks from curves. Expanding the finite exponentials yields in rational Chow
+\[
+ \ch(\OO_Z)=AB+AC+BD-ABC-ABD,
+ \quad \ch(\OO_Z(A+B))=AB+AC+BD.
+\]
+Thus twisting cancels every higher component in this specified product geometry. It does not produce the absent Hom sections. These arguments are an application of the usual codimension-two determinantal deformation method \cite{Laksov,Hartshorne}; they are not a general local-to-global smoothing theorem. R29.2--6 distinguish the non-lci smoothing from the fixed-split obstruction, and R30 distinguishes the joint individual Hodge conditions from the Hodge condition on their sum. Later changes of representatives are outside the fixed-resolution exclusion.
+
+\section{The Yoneda product on all six coordinate surfaces}
+Let $O=\OO_E$, $K=k_0$ on one elliptic curve, and let $q:O\to K$ be evaluation and $u:K\to O[1]$ be a nonzero extension. The products $uq$ and $qu$ are nonzero, generating $\Ext^1(O,O)$ and $\Ext^1(K,K)$: the first is the nonzero boundary of a degree-one extension (or follows by Serre duality), and the second is its Serre-dual product. Normalize the bases by these products. There are no cross products in the forbidden degrees. On $E^4$ let $T_S$ fix the two coordinates of $S\subset\{0,1,2,3\}$ at zero, and set
+\[
+ G=\bigoplus_{|S|=2}\OO_{T_S}\otimes\C^4.
+\]
+A homogeneous matrix-valued row from $S$ to $T$ is denoted $(S,T,M)$ for its set $M$ of degree-one tensor factors. K\"unneth gives exactly the allowed rows
+\begin{equation}\label{eq:allowed}
+ S\setminus T\subset M,\qquad M\cap(T\setminus S)=\varnothing.
+\end{equation}
+Indeed a removed coordinate contributes $u$, an added one contributes $q$, and a common coordinate uses the identity or the appropriate self-Ext generator. The order of factors is $0,1,2,3$. For two composable rows $(S,T,M)$ then $(T,U,N)$, with $M\cap N=\varnothing$, the product is the $(S,U,M\cup N)$ row when allowed, with sign $(-1)^{\#\{(j,k)\in N\times M:j>k\}}$ and ordinary matrix composition (second matrix on the left); otherwise zero. This is an actual multiplication on $\Ext^*(G,G)$, without assuming formality or suppressing global cohomology. In degree two there are $36$ diagonal rows, $24$ adjacent rows using the common fixed coordinate, $24$ adjacent rows using the common free coordinate, and $6$ transverse rows: total $90$ geometric rows with $4\times4$ coefficients. The common free coordinate carries $H^1(E,\OO_E)$, hence the latter adjacent block is genuinely global.
+
+\section{A complete quadratic superposition counterexample}
+Let
+\[
+ D=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad Q=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+ D_1=D\otimes I_2,\ Q_1=Q\otimes I_2,\ D_2=I_2\otimes D,\ Q_2=I_2\otimes Q.
+\]
+We specify all nonzero degree-one coefficients. For a common coordinate $c$ and three other coordinates $h,p,q'$ write $V_j=\{c,j\}$. Define a gadget $J(c,h,p,q';D_f,Q_f)$ by the arrows in this table; their degree mask is the removed coordinate.
+\begin{center}\begin{tabular}{ll}\toprule
+Arrow&Matrix\\\midrule
+$V_h\to V_p,\ V_p\to V_h,\ V_h\to V_{q'},\ V_{q'}\to V_h$&$I_4$\\
+$V_p\to V_{q'}$&$D_f$\\
+$V_{q'}\to V_p$&$-D_f$\\\bottomrule\end{tabular}\end{center}
+Its Picard loops are $(V_h,p,D_f)$, $(V_h,q',-D_f)$, $(V_p,h,Q_f)$, $(V_{q'},h,-Q_f)$. The complement operation sends $(S,T,M;L)$ to $(T^c,S^c,M;L^t)$. Define
+\[
+ \begin{gathered} A_0=J(0,1,2,3;D_1,Q_1),\quad B_0=J(1,0,2,3;D_2,Q_2),\\ A=A_0+\operatorname{comp}(A_0),\quad B=B_0+\operatorname{comp}(B_0).\end{gathered}
+\]
+For a symmetric off-diagonal parameter matrix $\eta$, use the diagonal curvature row (in the recorded normal/Picard bases)
+\[
+ o(\eta)_{S,S;ij}=\eta_{ij}(\mathbf1_{j\in S}-\mathbf1_{i\in S}) I_4\quad(i<j).
+\]
+Take $o_A$ with $\eta_{12}=\eta_{13}=-1$ and $o_B$ with $\eta_{02}=\eta_{03}=-1$, all others zero. These are specified inputs; they are not post hoc choices of curvature to force cancellation. Geometrically they are the indicated polarized off-diagonal first-order contraction components. For the statement below, the quadratic equations themselves, not existence of a full ambient arc, are the hypotheses.
+
+\begin{theorem}\label{thm:yoneda}
+In the actual Yoneda algebra of $G$ the two specified equations $A^2+o_A=0$ and $B^2+o_B=0$ hold. But
+\[
+ (A+B)^2+o_A+o_B=AB+BA\ne0.
+\]
+For every $N$ supported only on degree-one self rows in fixed (normal) coordinates,
+\[
+ (A+B+N)^2+o_A+o_B\ne0.
+\]
+Replacing the anticommutator by the commutator via independent anticommuting matrix factors also gives a nonzero residual for these inputs.
+\end{theorem}
+\begin{proof}
+To reproduce every row, iterate over the ordered pairs of specified nonzero entries. Require matching middle vertex and disjoint masks, retain only the outputs satisfying \eqref{eq:allowed}, and accumulate signed integer matrix products using the sign just given. The two individual equations have no nonzero residual among the full 90 rows. The resulting exact counts are
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+Residual&Diagonal&Adjacent local&Adjacent global&Transverse&Total\\\midrule
+$AB+BA$&4&24&24&0&52\\
+$AB-BA$&4&20&20&5&49\\\bottomrule\end{tabular}\end{center}
+The program \texttt{yoneda\_overlap\_counterexample.py}, extracted from \texttt{overlap\_stars}, checks these identities over $\Z$. For example the diagonal residual at $02$ in mask $23$ in the sum is $2D\otimes Q$, while the commutator at $02$ in mask $01$ is $2Q\otimes D$. The crucial nonzero coefficient in the sum is
+\begin{equation}\label{eq:witness}
+ (AB+BA)_{01\to02;13}=I_2\otimes(Q-D).
+\end{equation}
+There are exactly two paths in this row. In $AB$ the coordinate-three Picard loop at $01$ contributes $-D_2$, followed by the coordinate-one arrow $01\to02$ of $A$. In $BA$, the arrow $01\to03$ of $A$ is followed by the coordinate-three arrow $03\to02$ of $B$ with matrix $-Q_2$; the interchange of the two tensor-degree factors changes its sign. These contribute $-D_2$ and $+Q_2$. No other row can supply that endpoint and mask.
+
+The coordinate three is free at both endpoints. A self-normal correction preceding or following an adjacent arrow can contribute to an allowed adjacent degree-two row only in the common fixed coordinate, or has zero product. In particular it cannot contribute the global $H^1$ coordinate of \eqref{eq:witness}. The square $N^2$ is diagonal. Thus no arbitrary matrix choices in those self-normal rows can change the witness, proving the nonlinear restricted exclusion. The commutator witness above proves the final assertion.
+\end{proof}
+The total class of the six supports with the uniform multiplicity removed is $\theta^2/2$ for the product polarization $\theta$; it is ordinary and algebraic. The theorem is not a counterexample to the Hodge conjecture. It concerns fixed Yoneda data and the specified class of repairs. Changing Picard entries, off-diagonal arrows, translations, multiplicities, the initial object or higher operations is not excluded. R43.2's all-orders construction treats one ordinary three-support jet, not this combined six-support operator. R43.5 retains a different fixed coupling failure; R44.5 changes to translated Gaussian supports with different products. In particular the local/top rows must be recomputed in that model. The present nonzero global row needs none of those higher-order assertions. For the relation between actual object deformations and Atiyah--Kodaira--Spencer obstructions see \cite{HT}; one must not replace the full obstruction class by its trace.
+
+\section*{Reproduction, provenance and limitations}
+Read \texttt{local\_gluing.py}, \texttt{main} (original lines 140--191) and its relevant helpers, with narrative R29.2--6, R30.1--2 and the earlier R11 local models; the separate \texttt{hodge\_test} and large corner averages were scope-screened. Read \texttt{ext\_graph.py}, \texttt{overlap\_stars} (original lines 1266--1431), \texttt{ambient\_column} and supporting tensor conventions, with R18.1, R24.1, R36.1, R41.4, R42.4, R43.2, R43.5 and R44.5. The replay of Theorem~\ref{thm:yoneda} is in the linked archive; for Proposition~\ref{prop:flat} and the Chow calculation use \texttt{three\_plane\_control.py} in the separate \href{https://github.com/cosmosgeek0/Hodge/blob/8a0efa4891e2d41b5e180e2a921e735b54419b62/hodge-original-input-supplement.zip}{original-input supplement}. Other graph modes, higher-obstruction tests and the seven-curve models were scope-screened rather than re-certified. Both selected replay programs passed.
+The archived replay is in \href{https://github.com/cosmosgeek0/Hodge/blob/8a0efa4891e2d41b5e180e2a921e735b54419b62/intersection-and-cup-checks.zip}{intersection-and-cup-checks.zip}, at the inspected repository commit \texttt{8a0efa4891e2}. The executable input and formulas are also specified in this note. Use Python 3.10 or later with assertions enabled. No network access or package installation is needed for the archived programs. The existing replay was rerun in this extraction; its exact assertions passed. This is not a claim that every other mode of the original program has been validated.
+
+No historical priority or new Hodge-conjecture case is claimed. This is distinct from the three existing project papers on cubic cycle detection, K3 orientation, and the Fourier--McKay kernel. Unrelated parts of the full round record were scope-screened, not re-proved.
+
+\paragraph{AI disclosure.} OpenAI ChatGPT assisted with the reconstruction, source comparison, exact arithmetic replays, and manuscript preparation. Internal checks are not external peer review. The two email addresses are the sole contact identifiers. No external posting was performed during this extraction.
+\begin{thebibliography}{9}
+\bibitem{Laksov} D. Laksov, \emph{Deformation of determinantal schemes}, Compos. Math. \textbf{30} (1975), 273--292. \url{https://www.numdam.org/item/CM_1975__30_3_273_0/}.
+\bibitem{Hartshorne} R. Hartshorne, \emph{Deformation Theory}, especially the determinantal deformation discussion in Chapter 8. Author's course notes: \url{https://math.berkeley.edu/~robin/math274root.pdf}.
+\bibitem{HT} D. Huybrechts and R. P. Thomas, \emph{Deformation-obstruction theory for complexes via Atiyah and Kodaira--Spencer classes}, Math. Ann. \textbf{346} (2010), 545--569, corrected main theorem, \url{https://arxiv.org/abs/0805.3527}.
+\end{thebibliography}\end{document}

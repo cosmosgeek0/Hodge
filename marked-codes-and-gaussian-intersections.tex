@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,xurl}
+\usepackage[margin=24mm]{geometry}
+\usepackage{titling}
+\setlength{\droptitle}{-1.8em}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}
+\newcommand{\CH}{\operatorname{CH}}\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Pf}{\operatorname{Pf}}\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\ch}{\operatorname{ch}}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\im}{im}\DeclareMathOperator{\wt}{wt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\title{Marked binary-code relations and odd-primary intersections in a Gaussian Clifford lattice}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Two exact finite certificates isolate different limitations of symmetry arguments. For marked binary self-dual codes of length twenty, a completion-relation space has rank twenty-nine on thirty-one marked classes; its two-dimensional kernel has an explicit shadow-parity basis. The finite upper bound uses the known classification of length-twenty codes and twelve concrete witnesses beyond seventeen elementary vanishing relations. Separately, two complementary tangent planes in the same lattice-preserving Clifford orbit give subtori whose intersection has group $\Z[i]/(3)$, not annihilated by $1+i$. Both calculations retain their exact integral or binary data and distinguish combinatorial symmetry from a geometric lifting conclusion.
+\end{abstract}
+
+\section{The marked completion problem}
+Let $C=C^\perp\subset\F_2^{20}$ be a binary self-dual code, with the dot product pairing. The coordinates are numbered $0,\ldots,19$. Mark one coordinate $j$ and consider permutation-invariant functions $u(C,j)\in\F_2$ on these marked codes. A completion relation is
+\begin{equation}\label{eq:rel}
+ u(C_0,j)+u(C_1,j)+u(C_2,j)=0,
+\end{equation}
+where the three different self-dual codes contain a common nine-dimensional subcode $D$ containing $\mathbf1$. There are exactly three completions: $D^\perp/D$ is a nondegenerate alternating space of dimension two (all words in $D^\perp$ have even weight), and its three lines are the three choices. Every self-dual code contains $\mathbf1$ because its words have even weight.
+
+Define the standard shadow (equivalently the coset of the indicated parity functional)
+\[
+ S(C)=\{s\in\F_2^{20}:s\cdot c=\wt(c)/2\pmod2\text{ for all }c\in C\}.
+\]
+The two functions in question are
+\begin{align*}
+ f_A(C,j)&=\#\{s\in S(C):\wt(s)=2,\ s_j=0\}\pmod2,\\
+ f_B(C,j)&=\#\{s\in S(C):\wt(s)=2\}\pmod2.
+\end{align*}
+The shadow convention is standard \cite{RS}. In particular the parity of shadow words \emph{containing} the mark is $f_A+f_B$, not $f_A$.
+
+\begin{theorem}[R35.10 and R37.2]\label{thm:rank}
+Assuming the published completeness of the sixteen length-twenty self-dual binary codes of \cite{Pless,HM}, the space of permutation-invariant functions satisfying \eqref{eq:rel} has dimension two. The functions $f_A,f_B$ form a basis. The calculation is a marked-code relation certificate; it is not a new classification of the codes.
+\end{theorem}
+\begin{proof}
+First, a direct compatibility proof makes the lower bound independent of the classification. Fix a weight-two word $s$ and define $q_s(x)=\wt(x)/2+s\cdot x$ on the even-weight words. Its polar form is the dot product, since $\wt(x+y)=\wt(x)+\wt(y)-2|\operatorname{supp}(x)\cap\operatorname{supp}(y)|$. If $q_s$ is not zero on $D$, then $s$ belongs to none of the completion shadows. Otherwise $q_s$ descends to $D^\perp/D$. For nonzero vectors $a,b,a+b$ of this two-dimensional symplectic space, $q_s(a+b)=q_s(a)+q_s(b)+1$. Consequently zero or two of the three nonzero vectors are zeros of $q_s$. Thus $\mathbf1_{s\in S(C)}$ satisfies \eqref{eq:rel}. Summing over all pairs, or just pairs avoiding $j$, gives the two asserted invariant functions. This proves compatibility for the full relation system, not just a sampled system.
+
+For the upper bound use the sixteen matrices in Appendix~\ref{app:inputs}. The exact marked-equivalence calculation gives 31 columns, with their indexing in Appendix~\ref{app:marks}. Code equivalence is checked by actual permutations, not by equality of weight enumerators; codes numbered 1 and 7 have the same weight enumerator and coordinate-profile multiplicities but are inequivalent. The algorithm of the replay uses those profiles for pruning only and verifies the permuted row space. The classification input ensures all codes occur, while the coordinate automorphism orbits give the marked representatives.
+
+There are seventeen forced zero columns. Indeed, suppose $e_a+e_b$ is a codeword avoiding the mark. Choose a nine-dimensional subcode containing $\mathbf1$ but not $e_a+e_b$. The transposition of $a,b$ fixes the original completion, the mark and the subcode pointwise. On $D^\perp/D$ it acts as the transvection by the image of $e_a+e_b$, fixing that line and exchanging the other two. The two corresponding values cancel in \eqref{eq:rel}, so the value at the original code vanishes. The zero columns obtained in the given enumeration are
+\[
+ 0,2,3,4,5,6,7,8,9,10,12,13,14,15,16,17,18.
+\]
+Here and below column indices are zero based. The following twelve completion rows add independent constraints, with the running ranks in the last column.
+\begin{center}\begin{tabular}{rrrrr}\toprule
+Code&Functional&Mark&Column triple&Rank\\\midrule
+0 & 7 & 2 & $(1,22,22)$ & 18 \\
+4 & 7 & 15 & $(11,23,22)$ & 19 \\
+4 & 13 & 15 & $(11,27,28)$ & 20 \\
+4 & 54 & 15 & $(11,20,19)$ & 21 \\
+4 & 69 & 15 & $(11,30,29)$ & 22 \\
+4 & 119 & 15 & $(11,26,25)$ & 23 \\
+9 & 7 & 0 & $(19,26,26)$ & 24 \\
+9 & 19 & 0 & $(19,27,22)$ & 25 \\
+9 & 25 & 0 & $(19,21,28)$ & 26 \\
+11 & 13 & 0 & $(22,30,26)$ & 27 \\
+11 & 21 & 0 & $(22,30,30)$ & 28 \\
+11 & 133 & 0 & $(22,22,24)$ & 29 \\
+\\\bottomrule\end{tabular}\end{center}
+The first seventeen rows are unit coordinate vectors; each triple represents the sum of the three corresponding coordinate vectors over $\F_2$ (repeated columns cancel). Row reduction gives rank 29. For reproducibility, the functional mask is defined as follows. Reduce the ten generator rows using highest-bit pivots, clearing the pivot from all other rows and listing pivots in decreasing order. Starting with $\mathbf1$, append independent rows from this ordered basis. The nine appended vectors are $v_0,\ldots,v_8$. For mask $m\ne0$, $D$ consists of the span of $\mathbf1$ and the linear combinations of the $v_i$ on which $m$ is zero. Enumerate $D^\perp\setminus C$ and choose any $y$ therein. If $v_p$ corresponds to the least set bit of $m$, the two other completions are $D+\langle y\rangle$ and $D+\langle y+v_p\rangle$. Their marked isomorphism classes give the table (the two may be swapped). Thus the twelve witnesses require no presumed choice of geometric lift.
+
+The shadow parities in this order have supports
+\[
+ \{11,20,21,23,26,28,30\},\qquad\{25,26,29,30\},
+\]
+respectively, i.e. masks 1420822528 and 1711276032. They are independent. This can be computed from the ten generator equations $s\cdot c=\wt(c)/2$ for each of the 190 weight-two words, because the right-hand side is linear on a self-orthogonal even code. The recorded total shadow weight-two counts for codes 0 through 15 are
+\[
+ 0,4,0,0,2,0,0,4,0,6,10,2,0,3,4,1.
+\]
+The exact replay also tests each parity on all $16\cdot511\cdot20=163520$ completion/mark instances; these count repeated equations, not distinct orbits of relations. The upper bound from 29 independent rows and the lower bound from two independent compatible functions prove the theorem.
+\end{proof}
+\paragraph{Scope of the symmetry conclusion.} R35 began with a specific finite-normalizer/translation problem. Its earlier restricted no-go argument is not a general nonexistence theorem: R35.4 provides a plus-quadratic correction and the later R37.2 identifies the shadow description. The finite kernel does not construct a generic algebraic cycle or solve the remaining nonlinear geometric equations. No claim is made about other lengths or a universal invariant-space classification.
+
+\section{A Gaussian intersection not killed by the ramified prime}
+Let $R=\Z[i]$ and $\pi=1+i$. In $\C^4$ take the lattice $\Lambda$ with $R$-basis
+\[
+ b_0=(1,1,1,1),\quad b_1=(0,\pi,0,\pi),\quad b_2=(0,0,\pi,\pi),\quad b_3=(0,0,0,\pi^2).
+\]
+It has finite index in $R^4$, so $B=\C^4/\Lambda$ is isogenous to a product of Gaussian elliptic curves and is an abelian variety. Define complementary tangent planes (not normal-plane labels)
+\[
+ N=\langle e_0+e_2,e_1+e_2\rangle,\qquad P=N^\perp=\langle e_0+e_1-e_2,e_3\rangle.
+\]
+They are rational over $\Q(i)$ and define connected abelian subtori $T_N,T_P$.
+\begin{proposition}[R25.2]\label{prop:lattice}
+The two tangent planes are related by a lattice-preserving Clifford rotation. Nevertheless
+\[
+ T_N\cap T_P\simeq R/(3)\simeq (\Z/3)^2.
+\]
+The intersection consists of nine reduced points, multiplication by $\pi$ is invertible on it, and scalar $i$ has orbit lengths $1,4,4$.
+\end{proposition}
+\begin{proof}
+In coefficient coordinates $(a,b,c,d)$ in the displayed basis, the corresponding vector is $(a,a+\pi b,a+\pi c,a+\pi b+\pi c+\pi^2d)$. Solving the plane equations over $R$ gives the actual integral intersections
+\begin{align*}
+ \Lambda\cap P&=R(1,0,-\bar\pi,0)+R(0,0,0,1),\\
+ \Lambda\cap N&=R(-\pi,1,0,0)+R(\pi,0,1,-\bar\pi).
+\end{align*}
+For $P$, the conditions are $b=0,c=-\bar\pi a$; for $N$, they are $a=\pi(c-b),d=-\bar\pi c$. Hence these are full saturated kernels, not merely rescaled rational bases. The addition isogeny has kernel isomorphic to $T_N\cap T_P$, which is $\Lambda/((\Lambda\cap N)+(\Lambda\cap P))$ by complementary tangents. The surjection
+\[
+ (a,b,c,d)\longmapsto a+\pi b-\pi c\pmod3
+\]
+kills the four displayed generators. Their quotient relations reduce the module to one generator $E_a$, with $E_d=0,E_b=\pi E_a,E_c=-\pi E_a$ and $3E_a=0$. This proves the isomorphism; the group is reduced in characteristic zero. Since $\pi$ is coprime to 3 it acts invertibly. The eight nonzero elements fall into two four-cycles under $i$. For instance
+\[
+ t=(2/3,2/3,4/3,0)\pmod\Lambda
+\]
+lies in the intersection: $t\in N$ and $t-b_0\in P$. It has order three, and the other points are zero and the $i$-orbits of $t,\pi t$.
+
+For the claimed rotation, with $x=0,1,2,3$, set
+\[
+ \Gamma_1 e_x=e_{x\oplus1},\quad \Gamma_3 e_x=(-1)^{x\bmod2}e_{x\oplus2},\quad
+ \Gamma_5e_x=(-1)^{\operatorname{popcount}(x)}e_x,
+\]
+where $\oplus$ is bitwise exclusive-or. These are anticommuting involutions. Normalize each pair rotation by $R_{ab}=\pi(I+\Gamma_a\Gamma_b)/2$; the chronological word is $(1,3),(1,3),(3,5)$. In the basis $b_0,\ldots,b_3$, the composite $T=R_{35}R_{13}R_{13}$ has matrix
+\[
+ [T]_b=\begin{pmatrix}0&0&1&\pi\\0&0&i\pi&-1\\-i&-i\pi&0&0\\\pi&i&0&0\end{pmatrix},\qquad \det[T]_b=-1.
+\]
+Thus it preserves $\Lambda$. Multiplying the unnormalized word on the two generators of $N$ gives respectively $4e_3$ and $2(e_0+e_1-e_2+e_3)$; normalizing multiplies both by the same nonzero scalar. This proves $T(N)=P$. It is important that the asserted lattice automorphism is the normalized word, not a bare projective rotation. The independent normal-image and integral-kernel routines of the original calculation recover the same group order and failure of $\pi$ annihilation. The exact exponent three follows from the quotient argument; a dyadic-exponent search alone would not supply it.
+\end{proof}
+\paragraph{Scope of the obstruction.} Same-orbit membership is insufficient to guarantee $1+i$-annihilation of every pairwise component group. This concerns the specified full orbit; R25.4 restricts to one real triangle family and R25.7 only requires cross-pair purity against a code inventory. Those changes are not contradicted. R39 changes flat decorations. Although the two nontrivial $i$-orbits allow invariant higher Ext sectors under the recorded sign convention, the example does not prove nonvanishing of an actual obstruction operation. The binary computation of Section 1 and this lattice computation are independent; neither should be used to supply the other's geometric hypotheses.
+
+\appendix
+\section{Complete generator input}\label{app:inputs}
+Each code is the row span of ten masks. Bit zero is coordinate zero. The following data are the sixteen published database inputs, transcribed in the original program and retained unchanged in the certificate \cite{HM}. Each code occupies two successive lines of five integers.
+{\small\begin{verbatim}
+ 0:  753697  626722      20  135208  363072
+     760448  922368  924672  860160  835584
+ 1:  754217  492074  786444  786480     192
+     787200    3072  921600  860160  835584
+ 2:   24065   40450    4644   57896   61488
+      50240   51328   13056  196608  786432
+ 3:       3      12      48  363072  625280
+     787200  789504  135168  860160  835584
+ 4:  278537  270346   24588  354960  813728
+     590016  590592  592896  880640  163840
+ 5:  786449  655378  393236      40    6720
+     920192  922368  924672   24576   98304
+ 6:       5   16386      72    4112    8224
+      32896   65792  131584  263168  526336
+ 7:  299009  294946  266276   36904    3600
+       9792   10880   11520  540672  196608
+ 8:       3      12    1680    2720    3264
+       3840   12288   49152  196608  786432
+ 9:   36881   32818   36900    4152  591936
+     590976  920832  462336  860160  737280
+10:  522497  526594 1044740  591880  530448
+     534560  542784  559232  657920  789504
+11:  441345  440386  440356  691304  799856
+     788608  694528  698880  835584  983040
+12:  504833  570370  636964  690216  208944
+     984128  198784  366848  371200  835584
+13:  427017  434186    9228    4752  435872
+     439488  440064  690176  835584  983040
+14: 1015849  888874  135180  135216  397376
+     659584  219392  100864  187392  122880
+15:  919041  990210  493092  629288  924720
+     564288    5760    3840  696320  835584
+\end{verbatim}}
+\section{Marked column order}\label{app:marks}
+The orbit entries below specify the full column labels of the certificate, with no choice of unseen representatives. They can be checked by enumerating the coordinate-permutation isomorphisms; the archived program uses column signatures and weight distributions to prune its exact search.
+{\small\begin{longtable}{rrp{105mm}}\toprule Column&Code&Mark orbit\\\midrule\endhead
+0 & 0 & 0,1,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 \\
+1 & 0 & 2,4 \\
+2 & 1 & 0,1,2,3,4,5,8,9,12,13,14,15,16,17,18,19 \\
+3 & 1 & 6,7,10,11 \\
+4 & 2 & 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 \\
+5 & 2 & 16,17,18,19 \\
+6 & 3 & 0,1,2,3,4,5,12,17 \\
+7 & 3 & 6,7,8,9,10,11,13,14,15,16,18,19 \\
+8 & 4 & 0,1,2,3,13,14,18 \\
+9 & 4 & 4,5,6,7,8,9,10,11,16,19 \\
+10 & 4 & 12 \\
+11 & 4 & 15,17 \\
+12 & 5 & 0,1,2,4,6,7,8,9,10,11,12,17,18,19 \\
+13 & 5 & 3,5,13,14,15,16 \\
+14 & 6 & 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 \\
+15 & 7 & 0,1,2,3,4,5,6,7,8,9,10,11,12,13,15,18 \\
+16 & 7 & 14,16,17,19 \\
+17 & 8 & 0,1,2,3,12,13,14,15,16,17,18,19 \\
+18 & 8 & 4,5,6,7,8,9,10,11 \\
+19 & 9 & 0,1,2,3,4,5,12,15 \\
+20 & 9 & 6,7,8,9,10,11,13,14,16,17,18,19 \\
+21 & 10 & 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 \\
+22 & 11 & 0,1,2,3,4,5,6,7,10,11,14,15,16,17,18,19 \\
+23 & 11 & 8,9,12,13 \\
+24 & 12 & 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 \\
+25 & 13 & 0,1,2,3,10,13 \\
+26 & 13 & 4,5,6,7,8,9,11,12,14,15,16,17,18,19 \\
+27 & 14 & 0,1,2,3,4,5,6,7,12,17,18,19 \\
+28 & 14 & 8,9,10,11,13,14,15,16 \\
+29 & 15 & 0,6 \\
+30 & 15 & 1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,18,19 \\
+\bottomrule\end{longtable}}
+
+\section*{Reproduction, provenance and limitations}
+Read \texttt{marked\_codes.py}, the sixteen inputs, completion and incidence routines, permutation verification, invariant and shadow tests, with R35.4, R35.7--10 and R37.2. The rank is the completed R35.10 calculation, not a progress report. The replay \texttt{r35\_marked\_certificate.py} reproduced the supplied JSON exactly. For Proposition~\ref{prop:lattice}, read \texttt{clifford\_lattice.py}'s integral-kernel, normal-image and triangle-augmentation routines with R25.2, R25.4, R25.7 and R39; \texttt{gaussian\_clifford\_intersection.py} is in the \href{https://github.com/cosmosgeek0/Hodge/blob/8a0efa4891e2d41b5e180e2a921e735b54419b62/intersection-and-cup-checks.zip}{second replay archive}. Its exact assertions passed. The original-lattice and signed-axis positive seeds and larger port inventories in \texttt{clifford\_seed.py} and \texttt{clifford\_lattice.py} were scope-screened, not given a general geometric interpretation here.
+The archived replay is in \href{https://github.com/cosmosgeek0/Hodge/blob/8a0efa4891e2d41b5e180e2a921e735b54419b62/hodge-original-input-supplement.zip}{hodge-original-input-supplement.zip}, at the inspected repository commit \texttt{8a0efa4891e2}. The executable input and formulas are also specified in this note. Use Python 3.10 or later with assertions enabled. No network access or package installation is needed for the archived programs. The existing replay was rerun in this extraction; its exact assertions passed. This is not a claim that every other mode of the original program has been validated.
+
+No historical priority or new Hodge-conjecture case is claimed. This is distinct from the three existing project papers on cubic cycle detection, K3 orientation, and the Fourier--McKay kernel. Unrelated parts of the full round record were scope-screened, not re-proved.
+
+\paragraph{AI disclosure.} OpenAI ChatGPT assisted with the reconstruction, source comparison, exact arithmetic replays, and manuscript preparation. Internal checks are not external peer review. The two email addresses are the sole contact identifiers. No external posting was performed during this extraction.
+\begin{thebibliography}{9}
+\bibitem{Pless} V. Pless, classification of binary self-dual codes of small length, Discrete Math. \textbf{3} (1972), 209--246. The length-twenty completeness input is as attributed by the database in \cite{HM}.
+\bibitem{HM} M. Harada and A. Munemasa, database of binary self-dual codes. \url{https://www.math.is.tohoku.ac.jp/~mharada/research/codes/sd2.htm}; length-twenty input: \url{https://www.math.is.tohoku.ac.jp/~munemasa/research/codes/data/2/20.magma}.
+\bibitem{RS} E. M. Rains and N. J. A. Sloane, \emph{Self-dual codes}, Section 5, Theorem 6(i), equation (53), \url{https://arxiv.org/abs/math/0208001}. The standard shadow definition is also used in J. H. Conway and N. J. A. Sloane, \emph{A new upper bound on the minimal distance of self-dual codes}, Section II, \url{https://neilsloane.com/doc/Me158.pdf}.
+\end{thebibliography}\end{document}

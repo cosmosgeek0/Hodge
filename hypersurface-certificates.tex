@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,xurl}
+\usepackage[margin=24mm]{geometry}
+\usepackage{titling}
+\setlength{\droptitle}{-1.8em}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}
+\newcommand{\CH}{\operatorname{CH}}\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Pf}{\operatorname{Pf}}\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\ch}{\operatorname{ch}}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\im}{im}\DeclareMathOperator{\wt}{wt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\title{Exact hypersurface certificates: a sextic residue projection and a smooth Pfaffian cubic}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We specify two polynomial examples in projective five-space. On the Fermat sextic, a rational diagonal-character projection of a degree-twelve complete intersection has a degree-six annihilator that does not annihilate the full primitive class. We give the cycle itself, its residue determinant, the dual socle witnesses, and a rank-two matrix factorization whose full class is obstructed in that direction. A second example is a fixed smooth Pfaffian cubic with a globally defined Grassmannian map, certified by full-rank Macaulay matrices in characteristic two and signed cofactor identities over the rationals. The constructions test different parts of a polynomial cycle-detection pipeline: period projection and geometric constant rank. Neither is a new case of the Hodge conjecture.
+\end{abstract}
+
+\section{Fermat sextic: a projected class is not the full class}
+All computations use the field $K=\Q(c,i)$, $c^3=2$, $i^2=-1$, embedded in $\C$ with $c$ real positive. Let
+\[
+ F=\sum_{j=0}^5 x_j^6,\quad X=V(F)\subset\PP^5,\quad h=c_1\OO_X(1),\quad
+ R=K[x_0,\ldots,x_5]/(x_0^5,\ldots,x_5^5).
+\]
+The input is the following six homogeneous polynomials, with the order fixed as displayed:
+\begin{align*}
+ f_1&=x_0^2-cx_1x_2,& g_1&=x_0^4+cx_0^2x_1x_2+c^2x_1^2x_2^2,\\
+ f_2&=x_3^2-cx_4x_5,& g_2&=x_3^4+cx_3^2x_4x_5+c^2x_4^2x_5^2,\\
+ f_3&=x_1^3+x_2^3+i(x_4^3+x_5^3),&g_3&=x_1^3+x_2^3-i(x_4^3+x_5^3).
+\end{align*}
+The elementary factorization of a sum of cubes gives $F=\sum f_jg_j$.
+Put $T=V(f_1,f_2,f_3)$, a complete-intersection surface of type $(2,2,3)$ in $\PP^5$. The first two quadrics define a product of integral affine quadric cones. The third equation is a nonzero element in that domain, hence the equations form a regular sequence. More precisely, with $\rho^2=c$, the substitution
+\[
+ (x_0,x_1,x_2,x_3,x_4,x_5)=(\rho ab,a^2,b^2,\rho de,d^2,e^2)
+\]
+identifies the quotient by the first two equations with the invariants of the separate sign changes on $(a,b)$ and $(d,e)$. The third equation pulls back to $a^6+b^6+i(d^6+e^6)$, an irreducible homogeneous polynomial defining a smooth projective surface. Its principal ideal contracts to the ideal of the invariant polynomial, because the ring is a domain and the generator is invariant. Thus $T$ is integral and its homogeneous ideal is saturated. Its degree is $12$. The smoothness of $X$ follows from its gradient. The section $T$ is lci in $X$ (at each of its points some $g_j$ is nonzero, otherwise $dF=0$); the complete-intersection residue formulas do not require a smooth $T$.
+
+\begin{proposition}[Exact tangent-space distinction]\label{prop:tangent}
+Let $D=\det\operatorname{Jac}(f_1,g_1,f_2,g_2,f_3,g_3)$ and denote $x^m=\prod x_j^{m_j}$. Set
+\[
+ M=(3,3,0,3,0,3),\quad N=(1,1,4,1,4,1),\quad v=(2,0,2,0,2,0).
+\]
+There is an explicit rational cycle $Z$ of codimension two on $X_{\C}$ whose residue polynomial is the character block
+\[
+ D_b=648ic^2x^M+1296icx^N.
+\]
+In the Jacobian quotient $R$,
+\begin{align}
+ x^vD_b&=0,\label{eq:vanish}\\
+ x^vD&=1296i\,x^{(3,4,3,3,2,3)}+1296ic\,x^{(3,4,3,1,3,4)}\ne0.\label{eq:nonvanish}
+\end{align}
+Consequently the infinitesimal sextic direction $x^v$ preserves the Hodge condition for $[Z]$ but not for $[T]$. Multiplication by $D_b$ from $R_6$ to $R_{18}$ has rank $112$ and nullity $314$.
+\end{proposition}
+\begin{proof}
+Expanding the determinant in the fixed row order gives
+\begin{multline*}
+ D=648ic^2 x_0x_3(x_0^2+cx_1x_2)(x_3^2+cx_4x_5)\\
+ \cdot(x_1^3-x_2^3)(x_5^3-x_4^3).
+\end{multline*}
+This factorization can be verified by the six-row determinant expansion with coefficients reduced by $c^3=2$, $i^2=-1$. Reduction modulo $x_j^5$ is deletion of monomials with any exponent at least five. Applying that rule gives \eqref{eq:vanish}--\eqref{eq:nonvanish}; the two surviving exponent vectors are distinct basis monomials. In particular, writing $s=\prod x_j^4$, the two degree-six tests
+\[
+ q_1=(1,0,1,1,2,1),\qquad q_2=(1,0,1,3,1,0)
+\]
+give $x^{q_1+v}D=1296i\,s$ and $x^{q_2+v}D=1296ic\,s$. Note the $x_4$ factor in $x^{q_2}$.
+
+For the rank, the surviving inputs for the two terms obey coordinate bounds $e_j\le4-M_j$ and $e_j\le4-N_j$ respectively, and $\sum e_j=6$. Counting gives $68$ and $44$. They are disjoint: satisfying both bounds forces total degree at most four. The output supports are disjoint because an output containing both $M$ and $N$ would have total degree at least $20$, not $18$. Thus each surviving input gives one independent output. $\dim R_6=\binom{11}{5}-6\binom65=426$.
+
+It remains to realize the projection by an actual rational cycle. Let $\zeta$ be a primitive sixth root of unity and $G=(\mu_6)^6/\mu_6$. Write $g_k$ for diagonal multiplication by $\zeta^{k_j}$ with $k_5=0$, and $\alpha=M+\mathbf1=(4,4,1,4,1,4)$. Use the rational paired-character projector
+\[
+ e=6^{-5}\sum_{k\in G}(\zeta^{\alpha\cdot k}+\zeta^{-\alpha\cdot k})g_k^*.
+\]
+Its coefficients are rational (the weights are $2,1,-1,-2,-1,1$ in phase order). The orbit of the specified complete intersection has representatives
+\begin{equation}\label{eq:orbit}
+ T_{r,s',\epsilon}=\begin{cases}
+ x_0^2-c\zeta^r x_1x_2=0,\\
+ x_3^2-c\zeta^{s'}x_4x_5=0,\\
+ x_1^3+(-1)^r x_2^3+i(-1)^\epsilon(x_4^3+(-1)^{s'}x_5^3)=0.
+ \end{cases}
+\end{equation}
+Here $r,s'\in\Z/6$, $\epsilon\in\Z/2$. The orbit key is
+$(k_1+k_2-2k_0,k_4-2k_3,k_4-k_1)$ modulo $(6,6,2)$. This homomorphism is surjective, with every fiber of size $6^5/72=108$. Its weight is $r-2s'+3\epsilon$ modulo six. Hence the following signed rational Chow combination is precisely $e[T]$:
+\[
+ Z=\frac1{72}\sum_{r,s',\epsilon}w_{r-2s'+3\epsilon}[T_{r,s',\epsilon}],
+ \quad(w_0,\dots,w_5)=(2,1,-1,-2,-1,1).
+\]
+The weights sum to zero. Rationality refers to the coefficients of cycles over $\C$, not a claim of definition over $\Q$. Distinct orbit schemes need not define distinct Chow classes.
+
+For the residue normalization, row scalings used to normalize the pulled-back $f_j$ are inverse to the scalings of the corresponding $g_j$. Their combined determinant is one. The Jacobian determinant transforms by $\det(g_k)D(g_kx)$: the character of a residue monomial is $m+\mathbf1$, not $m$. Fourier orthogonality selects precisely $M,N$; this verifies the block formula, including its scale. The complete-intersection residue formula and the infinitesimal-period formula of Villaflor Loyola \cite{Villaflor} identify the primitive class and its annihilator (with the same nonzero residue-normalization scalar on both the full class and the projection). The tangent equations for the primitive classes are exactly $x^vD=0$ and $x^vD_b=0$ in $R_{18}$, respectively. This proves the distinction.
+\end{proof}
+
+\paragraph{Squares and the earlier second-order correction.} The normal sequence gives $c(N_{T/X})=(1+2h)^2(1+3h)/(1+6h)$, so $[T]^2=120$, $[T]h^2=12$ and $h^4=6$. Thus $\xi=[T]-2h^2$ has square $96$. Direct multiplication gives $D^2=-96\cdot6^7s$ and $D_b^2=-12\cdot6^7s$. With the residue pairing of \cite[Corollary 8.1]{Villaflor}, $[Z]^2=12$. The retained example concerns the full class versus its projection, not nonintegrability of the latter. The original R3.5 calculation checks all 462 degree-six numerators in the second-order period equations. For $w=(0,2,0,2,0,2)$, the deformation $F+u x^v+u^2 k x^w$ has only one potentially nonzero equation at order two, for numerator $x_0^3x_1x_3x_5$. The recorded Griffiths reduction gives the coefficient $\frac13 P_N-2kP_M$, with period ratio $P_N/P_M=1/c^2$; hence $k=1/(6c^2)$ cancels it. The straight-line failure is therefore not an all-orders obstruction. R3.6 subsequently supplies a restricted split-family integration via elliptic quotients; that integration is not needed for Proposition~\ref{prop:tangent}, and is not asserted here as an independently rechecked family theorem. The character projector is a correspondence at the Fermat fiber, not a flat algebraic projector over every sextic deformation.
+
+\section{An actual bundle with the full primitive class}
+The later R61.1--3 construction gives the following useful interpretation of the same witness. Put
+\[
+ A=\OO(-5)\oplus\OO(-3)\oplus\OO(-4)^2,
+ \qquad B=\OO(-1)^2\oplus\OO(-2)\oplus\OO.
+\]
+The two matrices of maps $A\to B\to A(6)$ are
+\[
+ U=\begin{pmatrix}g_1&-f_2&-f_3&0\\g_2&f_1&0&-f_3\\g_3&0&f_1&f_2\\0&g_3&-g_2&g_1\end{pmatrix},\quad
+ V=\begin{pmatrix}f_1&f_2&f_3&0\\-g_2&g_1&0&f_3\\-g_3&0&g_1&-f_2\\0&-g_3&g_2&f_1\end{pmatrix}.
+\]
+Both products equal $FI_4$ with their respective twists. In each matrix the six functions $f_1,f_2,f_3,g_1,g_2,g_3$ occur up to sign squared among the $2\times2$ minors. For $U$ use the row/column pairs $(12,12),(02,13),(01,23),(03,03),(13,02),(23,01)$ in this order; for $V$ exchange the first and fourth pairs. No common zero of the six functions exists on $X$, since it would make $dF=0$. Both ranks are at least two, and their zero compositions on $X$ bound their sum by four. Hence $E=\operatorname{coker}(U|_X)$ is locally free of rank two, with $V$ identifying it with a subbundle of $A(6)|_X$.
+
+The alternating pairing on $B$ into $\OO(1)$ is
+\[
+ W=\begin{pmatrix}0&g_3&-g_2&-f_1\\-g_3&0&g_1&-f_2\\g_2&-g_1&0&-f_3\\f_1&f_2&f_3&0\end{pmatrix}.
+\]
+It has Pfaffian $-F$ and $WU=FJ$, where $J$ is antidiagonal with entries $(-1,1,-1,1)$. On $X$ its radical is $\im U$ (both have rank two), so it induces a perfect alternating pairing on $E$, giving $\det E=\OO_X(1)$. The last summand of $B$ gives a section with $V$-image $(0,f_3,-f_2,f_1)^t$ and therefore zero scheme $T$. Its quotient sequence is
+\[
+ 0\to\OO_X\to E\to I_T(1)\to0,
+ \qquad c_2(E)=[T],\quad \ch_2(E)=h^2/2-[T].
+\]
+The regular section and locally split embedding justify the scheme-theoretic assertion; the calculation is not simply a virtual K-class. The full primitive Chern component is $-\xi$, not $-[Z]$. Any first-order holomorphic lift of $E$ along the given direction would keep its Chern class Hodge. Proposition~\ref{prop:tangent} rules that out for this fixed object. Neither a new representative of the projected class nor arbitrary bundles are ruled out. The finite check does not determine higher Ext groups or their obstruction operations; positive finite-field Ext entries in other modes are not exact characteristic-zero dimensions.
+
+\section{A smooth Pfaffian cubic with a basepoint-free map}
+\begin{proposition}[R70.4 input]\label{prop:pf}
+Let $S$ be a skew matrix of size six with entries linear in $x_0,\ldots,x_5$. In the following table an index string denotes the sum of its coordinate variables. All coefficients in the upper triangle are one.
+\begin{center}\begin{tabular}{rrrrrrrr}
+\toprule
+edge&01&02&03&04&05&12&13\\
+entry&235&25&345&02&45&124&01234\\\midrule
+edge&14&15&23&24&25&34&35\\
+entry&24&01245&124&0234&35&13&123\\\midrule
+edge&45&&&&&&\\
+entry&135&&&&&&\\\bottomrule
+\end{tabular}\end{center}
+Put $F_c=\Pf(S)$. Then $X_c=V(F_c)\subset\PP^5_\Q$ is a smooth cubic fourfold and $S|_{X_c}$ has rank four at every geometric point. Its signed four-Pfaffians are a nowhere-zero decomposable Pl\"ucker tuple.
+\end{proposition}
+\begin{proof}
+The finite verification uses two integral coefficient matrices. For the fifteen quadratic Pfaffians of the four-index principal submatrices, multiply each by every degree-two monomial and write the result in the degree-four monomial basis. For the six partial derivatives of $F_c$, do the same with degree-five multipliers and the degree-seven basis. The exact replay reduces these matrices modulo two:
+\begin{center}\begin{tabular}{lrrr}\toprule
+Generators and total degree&Rows&Columns&Rank over $\F_2$\\\midrule
+Four-Pfaffians, $4$&315&126&126\\
+Jacobian derivatives, $7$&1512&792&792\\\bottomrule
+\end{tabular}\end{center}
+For explicit reproduction, list all nondecreasing tuples of indices of the target degree. Compute the Pfaffian mod two by summing the products over perfect matchings. Addition of monomials is symmetric difference of supports. Derivative in index $j$ deletes one $j$ if its multiplicity is odd, otherwise contributes zero. For every multiplier concatenate and sort the tuples, represent the resulting row by its binary bit mask, and reduce by highest occupied pivot until zero or a new pivot. These operations determine the indicated ranks without any geometric sampling. The archived \texttt{pfaffian\_cubic\_certificate.py} implements exactly these steps. They establish full \emph{column} rank, not full row rank. An odd maximal minor of each integral matrix is nonzero over $\Q$. Each ideal therefore contains every monomial in its target degree. Neither set of generators can have a common projective zero over $\C$. This proves smoothness and excludes rank at most two of $S$. On the Pfaffian hypersurface its rank is at most four, hence exactly four.
+
+Define the skew cofactor matrix by $C_{ij}=(-1)^{i+j+1}\Pf(S_{\widehat{i,j}})$ for $i<j$ in zero-based indices. Expanding perfect matchings with their signs verifies $C(C(S))=F_c S$ and $\Pf(C(S))=F_c^2$. On $X_c$ these are the usual rank-two cofactor relations; the cofactor is nonzero by the rank certificate. Equivalently the bivector $s=\sum_{i<j}S_{ij}e_i\wedge e_j$ has rank four, so $s\wedge s/2$ is a nonzero decomposable four-vector. Thus these coordinates define a regular map to the Grassmannian, with the complementary two-plane description obtained by duality. No basepoint has been discarded.
+\end{proof}
+In the projective rank-four quotient formulation of R70 the actual bundle is $G=\operatorname{coker}(S:\OO_{X_c}(-1)^6\to\OO_{X_c}^6)\oplus\OO_{X_c}^2$. Its rank is four and it is generated by eight sections. The four-plane Pl\"ucker tuple is $s\wedge s/2$ in $\bigwedge^4\C^8$: the fifteen four-index coordinates inside the first six slots are the four-Pfaffians, and the other 55 are zero. The signs come from complementary indices, not arbitrary unsigned padding. The smooth Pfaffian geometry is established in Beauville \cite{Beauville}; this is a fixed usable coefficient certificate, not a new construction of general Pfaffian cubics. In particular the separate R70 Euler-pairing and Spin square-class filters assume geometric Chern data and do not follow just from the modular ranks; their conditional tail is not part of this note. R72's ramified repairs use different objects. We do not export them as deformations of the sextic bundle or this cubic.
+
+\section*{Reproduction, provenance and limitations}
+Source inputs: \texttt{fermat\_exact.py} (determinant, matrix factorization and rational orbit), \texttt{mixed\_pfaffian.py} (\nolinkurl{check_cubic_control}), and R3.4--7, R61.1--4, R70.4 and the R70--72 corrections. Higher Ext, alternate Pfaffian, mixed-characteristic and ramified constructions were scope-screened, not certified. The two exact replays, \nolinkurl{fermat_sextic_certificate.py} and \nolinkurl{pfaffian_cubic_certificate.py}, passed again. Both are in the public \href{https://github.com/cosmosgeek0/Hodge/blob/8a0efa4891e2d41b5e180e2a921e735b54419b62/hodge-original-input-supplement.zip}{original-input supplement} (commit \texttt{8a0efa4891e2}); they run with Python 3.10+ and assertions enabled, without third-party packages. The sextic is not the Fermat quartic K3 replay; the Pfaffian matrix is distinct from the public cubic-pencil family. No historical priority or new Hodge-conjecture case is claimed. Unrelated rounds and nonselected program modes were scope-screened, not re-proved.
+
+\paragraph{AI disclosure.} OpenAI ChatGPT assisted with the reconstruction, source comparison, exact arithmetic replays, and manuscript preparation. Internal checks are not external peer review. The two email addresses are the sole contact identifiers. No external posting was performed during this extraction.
+\begin{thebibliography}{9}
+\bibitem{Villaflor} R. Villaflor Loyola, \emph{Periods of complete intersection algebraic cycles}, arXiv:1812.03964v5, Theorem 1.1, Proposition 7.1 and Corollaries 8.1--8.2. \url{https://arxiv.org/abs/1812.03964v5}. The precise theorem comparison is retained from the earlier source audit; direct retrieval of that version failed in the present extraction.
+\bibitem{Beauville} A. Beauville, \emph{Determinantal hypersurfaces}, Michigan Math. J. \textbf{48} (2000), 39--64, especially Proposition 9.2. \url{https://math.univ-cotedazur.fr/~beauvill/pubs/det.pdf}.
+\bibitem{Zucker} S. Zucker, \emph{The Hodge conjecture for cubic fourfolds}, Compos. Math. \textbf{34} (1977), 199--209. \url{https://www.numdam.org/item/CM_1977__34_2_199_0/}.
+\end{thebibliography}\end{document}

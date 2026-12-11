@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,xurl}
+\usepackage[margin=24mm]{geometry}
+\usepackage{titling}
+\setlength{\droptitle}{-1.8em}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\PP}{\mathbb P}\newcommand{\OO}{\mathcal O}
+\newcommand{\CH}{\operatorname{CH}}\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Pf}{\operatorname{Pf}}\newcommand{\Gr}{\operatorname{Gr}}\newcommand{\ch}{\operatorname{ch}}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\im}{im}\DeclareMathOperator{\wt}{wt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\title{An explicit Bernoulli correction for translated exterior cup products}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For a free-abelian translation action on a rational exterior coefficient algebra, we give a closed two-cochain whose leading part agrees with half a translated cup square but whose full representative differs by a nonzero constant-symbol term. The difference is an explicit coboundary. The identity is proved directly for arbitrary symmetric coefficient data, and the dimension-three input is an exact witness distinguishing representative equality from cohomology-class equality. The calculation does not identify the finite coefficient model with all analytic Milnor-sheaf cohomology.
+\end{abstract}
+
+\section{The coefficient model and its translated differential}
+Let $U$ be a rational vector space and $V=U\oplus\bigoplus_{i=0}^{g-1}\Q x_i$. Fix symmetric vectors $B_{ij}=B_{ji}\in U$. The degree-zero derivations $D_i$ of $\bigwedge^\bullet V$ are defined by $D_i U=0$ and $D_ix_j=B_{ji}$. They commute. Let $\tau_i=\exp D_i$; this defines a $\Z^g$-action. On $\bigwedge^2 V$, any product of three $D_i$ vanishes. Thus exponentials and Bernoulli expansions are finite in the degree considered here.
+
+Use the group-Koszul cochain complex of this free-abelian action. On a one-cochain $A=(A_i)$, the differential is
+\[
+ (dA)_{ab}=(\tau_a-1)A_b-(\tau_b-1)A_a\quad (a<b).
+\]
+For one-cochains of exterior degree one, the corresponding cup expression has components $A_a\wedge\tau_a A_b-A_b\wedge\tau_b A_a$. This is the translated cup convention (with the sign of the Koszul basis fixed by the displayed differential), not the unshifted product. The standard cubical resolution of the lattice gives this formula by taking the two ordered edges of an oriented square; reversing the order contributes a minus sign and the second edge is translated by the first. The coefficient exterior multiplication is equivariant, so the cochain product obeys the cup differential identity.
+
+\section{Exact comparison}
+For distinct $a,b$, put
+\begin{align*}
+ f_i&=x_i-\tfrac12\sum_{j\ne i}B_{ij},\\
+ C_{ab}&=\prod_{i\ne a,b}\left(1-\tfrac12D_i+\tfrac1{12}D_i^2\right)(x_a\wedge x_b),\\
+ Q_{ab}&=\tfrac12(f_a\wedge\tau_af_b-f_b\wedge\tau_bf_a),\\
+ H_i&=\tfrac1{24}\left(\sum_j B_{ij}\wedge x_j-2B_{ii}\wedge x_i\right).
+\end{align*}
+The operator in the product defining $C$ is the Bernoulli polynomial for $D/(e^D-1)$ truncated at degree two. All products commute. The original model uses $a<b$ for coordinates; antisymmetry defines the reversed order.
+\begin{proposition}[Full-symbol correction]\label{prop:cup}
+The one-cochain $f$ is closed. The two-cochains $C,Q$ are closed and
+\begin{equation}\label{eq:cup}
+ C_{ab}-Q_{ab}=-\tfrac1{12}\sum_{i\ne a,b}B_{ai}\wedge B_{bi}=(dH)_{ab}.
+\end{equation}
+In particular $[C]=[Q]$ in $H^2(\Z^g,\bigwedge^2 V)$, although the representatives may be different.
+\end{proposition}
+\begin{proof}
+The first assertion is $B_{ba}-B_{ab}=0$. To expand the second, let $S_a=\sum_{i\ne a,b}B_{ai}$ and $S_b=\sum_{i\ne a,b}B_{bi}$. The product of the truncated operators gives
+\begin{align*}
+ C_{ab}={}&x_a\wedge x_b-\tfrac12(S_a\wedge x_b+x_a\wedge S_b)\\
+ &+\tfrac14S_a\wedge S_b-\tfrac1{12}\sum_{i\ne a,b}B_{ai}\wedge B_{bi}.
+\end{align*}
+Indeed the distinct-index double-derivative terms have coefficient $1/4$, whereas $D_i^2(x_a\wedge x_b)=2B_{ai}\wedge B_{bi}$ contributes $1/6$ instead of $1/4$ on the diagonal. For the cup expression use $\tau_af_b=f_b+B_{ab}$ and $\tau_bf_a=f_a+B_{ab}$. With $f_a=x_a-(S_a+B_{ab})/2$ and similarly for $f_b$, the common $B_{ab}$ terms cancel, leaving exactly the first three terms of the expansion. Subtracting gives the first equality of \eqref{eq:cup}.
+
+For the second equality, $H_i$ is linear in the $x_j$, so its translated difference is its first derivative. Directly,
+\begin{align*}
+ 24(D_aH_b-D_bH_a)={}&\sum_j(B_{bj}\wedge B_{ja}-B_{aj}\wedge B_{jb})\\
+ &-2B_{bb}\wedge B_{ba}+2B_{aa}\wedge B_{ab}.
+\end{align*}
+Symmetry and antisymmetry cancel the $j=a,b$ terms. The remaining sum is $-2\sum_{j\ne a,b}B_{aj}\wedge B_{bj}$. This proves \eqref{eq:cup} exactly, including constant symbols. The cup differential identity and $df=0$ give $dQ=0$; then $dC=dQ+d^2H=0$.
+\end{proof}
+
+\section{The original generic three-variable witness}
+Take $g=3$ and let the six symmetric vectors $B_{ij}$ for $i\le j$ be independent basis vectors of $U$. For the pair $(0,1)$, $S_0=B_{02}$ and $S_1=B_{12}$. The common nonconstant terms are
+\[
+ x_0\wedge x_1-\tfrac12(B_{02}\wedge x_1+x_0\wedge B_{12}).
+\]
+Their constant terms are respectively $B_{02}\wedge B_{12}/6$ and $B_{02}\wedge B_{12}/4$. Therefore
+\[
+ \boxed{C_{01}-Q_{01}=-B_{02}\wedge B_{12}/12\ne0.}
+\]
+The witness is nonzero in the exterior algebra because the indicated vectors are independent. It is invisible after projecting to $\bigwedge^2(V/U)$, as are all constant-symbol terms. Yet the displayed $H$ proves the full difference is a boundary. Thus a leading coefficient equality cannot substitute for full cochain equality, and a full cochain difference need not be a difference of cohomology classes.
+
+The recovered program tests exactly the coefficients for the original generic symmetric inputs in dimensions $g=2,3,4,6$ (one independent symbol for each symmetric pair), and tests closure as well as the coboundary equation. Proposition~\ref{prop:cup} is the direct algebraic proof behind those finite checks; no inference from generic sampling to a general theorem is needed. The distinct-index sum is empty when $g=2$, which gives a simple additional consistency check for the formula.
+
+\paragraph{Geometric boundary.} R57.1 applies this calibration to ordinary translated symbols, under the pure-monomial coefficient model and the analytic sheaf-comparison assumptions of R56.2--5 and R57.3. Neither Proposition~\ref{prop:cup} nor the program computes the dimensions of all analytic Milnor-sheaf cohomology. The ordinary identity also does not imply that a nonordinary exceptional symbol is algebraic. R59's restricted finite-Laurent exclusion concerns a different construction and is not reversed by this calculation. Bernoulli inverses and translated cup products are standard; the retained input is the explicit normalization check and primitive $H$. The broader moment-lift attribution in R51.2 is recorded in \cite{Liu}; that manuscript was inaccessible on the selection pass, and the elementary identity here does not depend on its theorem.
+
+\section*{Reproduction, provenance and limitations}
+Read the finite exterior-module operations and \texttt{calibration} in \texttt{milnor\_symbols.py}, with R57.1--2 and the comparison limitations of R56.2--5, R57.3 and R59. The finite calculation is the generic symmetric-input portion of the original script, not the Weil dimension or analytic comparison claims. The archived \texttt{milnor\_cup\_calibration.py} passed for all four specified dimensions. The related \texttt{laurent\_descent.py}, \texttt{tropical\_weil.py} and \texttt{tropical\_surface.py} were scope-screened for their later corrections, rather than promoted to a geometric lifting theorem.
+The archived replay is in \href{https://github.com/cosmosgeek0/Hodge/blob/8a0efa4891e2d41b5e180e2a921e735b54419b62/intersection-and-cup-checks.zip}{intersection-and-cup-checks.zip}, at the inspected repository commit \texttt{8a0efa4891e2}. The executable input and formulas are also specified in this note. Use Python 3.10 or later with assertions enabled. No network access or package installation is needed for the archived programs. The existing replay was rerun in this extraction; its exact assertions passed. This is not a claim that every other mode of the original program has been validated.
+
+No historical priority or new Hodge-conjecture case is claimed. This is distinct from the three existing project papers on cubic cycle detection, K3 orientation, and the Fourier--McKay kernel. Unrelated parts of the full round record were scope-screened, not re-proved.
+
+\paragraph{AI disclosure.} OpenAI ChatGPT assisted with the reconstruction, source comparison, exact arithmetic replays, and manuscript preparation. Internal checks are not external peer review. The two email addresses are the sole contact identifiers. No external posting was performed during this extraction.
+\begin{thebibliography}{9}
+\bibitem{Liu} J. Liu, author-hosted manuscript on the tropical Hodge conjecture for tropical abelian varieties, cited as Theorem 3.3 in the source record R51.2. \url{https://jihaoliu.org/ai-results/tropical-hodge-conjecture-for-tropical-abelian-varieties-2026-09-22.pdf}. This is a provenance citation, not a newly verified dependency.
+\end{thebibliography}\end{document}
